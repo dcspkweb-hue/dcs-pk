@@ -332,21 +332,14 @@ export default function WebsiteScrollAnimations() {
       };
     };
 
-    // Initialize both animations safely
+    // Initialize card entrance animation safely (sticky section stacking disabled across project)
     const init = () => {
       if (cleanupRef.current) {
         cleanupRef.current();
         cleanupRef.current = null;
       }
 
-      let cleanupScroll: (() => void) | undefined;
       let cleanupCards: (() => void) | undefined;
-
-      try {
-        cleanupScroll = setupPageScrollAnimation();
-      } catch (err) {
-        console.warn('Page scroll animation error:', err);
-      }
 
       try {
         cleanupCards = setupCardEntranceAnimation();
@@ -355,7 +348,6 @@ export default function WebsiteScrollAnimations() {
       }
 
       cleanupRef.current = () => {
-        if (cleanupScroll) cleanupScroll();
         if (cleanupCards) cleanupCards();
       };
     };

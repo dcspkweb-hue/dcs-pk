@@ -9,10 +9,9 @@ import { SITE_URL, getCanonicalUrl } from '@/lib/seo';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: ['600', '700', '800'],
   variable: '--font-display-nf',
   display: 'swap',
-  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({

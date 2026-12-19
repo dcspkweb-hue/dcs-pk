@@ -1258,8 +1258,9 @@ export default function HeroGlobeExperience() {
 
       const isMob = W < 900;
 
-      // Smooth 30fps pacing on mobile across both intro and settled states prevents main-thread TBT stalls on 4x mobile CPUs
-      if (isMob && now - lastMobileDrawTime < 32) {
+      // Smooth 30fps pacing on mobile and ~40fps on desktop prevents main-thread TBT stalls
+      const minFrameMs = isMob ? 32 : 24;
+      if (now - lastMobileDrawTime < minFrameMs) {
         animId = requestAnimationFrame(draw);
         return;
       }
