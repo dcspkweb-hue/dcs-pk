@@ -3,7 +3,16 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  AlertCircle,
+  ShieldCheck,
+} from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
 import FloatingActions from './FloatingActions';
 
@@ -17,6 +26,35 @@ interface FooterProps {
   courses?: Array<{ title: string; slug: string }>;
 }
 
+const DEFAULT_SERVICES = [
+  { title: 'Cybersecurity Services', slug: 'cybersecurity-services' },
+  { title: 'Web Design & Development', slug: 'web-design-development' },
+  { title: 'E-commerce Development', slug: 'ecommerce-development' },
+  { title: 'Software & App Development', slug: 'software-application-development' },
+  { title: 'AI Automation & Chatbots', slug: 'ai-automation-chatbot-development' },
+  { title: 'Cloud & DevOps', slug: 'cloud-devops-solutions' },
+  { title: 'Digital Marketing & SEO', slug: 'digital-marketing-seo' },
+  { title: 'Graphic Design & Branding', slug: 'graphic-design-branding' },
+];
+
+const DEFAULT_COURSES = [
+  { title: 'AI Automation & Agents', slug: 'ai-automation' },
+  { title: 'MERN Web Development', slug: 'web-development' },
+  { title: 'Graphic Designing with AI', slug: 'graphic-designing-with-ai' },
+  { title: 'Video Editing with AI', slug: 'video-editing-graphic-design' },
+  { title: 'Computer Basics & Office', slug: 'computer-basics' },
+];
+
+const COMPANY_LINKS = [
+  { label: 'About us', href: '/about' },
+  { label: 'Projects & portfolio', href: '/portfolio' },
+  { label: 'Our team', href: '/team' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Videos', href: '/videos' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+
 export default function Footer({
   whatsappNumber = '923165478855',
   whatsappMessage = 'Hello Dream Cyber Security Pakistan, I have an inquiry.',
@@ -26,16 +64,26 @@ export default function Footer({
   services,
   courses,
 }: FooterProps) {
-  // Newsletter subscription state
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+
+  const serviceLinks =
+    Array.isArray(services) && services.length > 0
+      ? services.map((s) => ({ title: s.title, slug: (s.slug || '').replace(/^\/services\/?/, '') }))
+      : DEFAULT_SERVICES;
+  const courseLinks =
+    Array.isArray(courses) && courses.length > 0
+      ? courses.map((c) => ({ title: c.title, slug: (c.slug || '').replace(/^\/courses\/?/, '') }))
+      : DEFAULT_COURSES;
+
+  const waLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setStatus('error');
-      setMessage('Please enter a valid corporate or personal email address.');
+      setMessage('Please enter a valid email address.');
       return;
     }
 
@@ -56,7 +104,7 @@ export default function Footer({
       }
 
       setStatus('success');
-      setMessage(data.message || 'Thank you for subscribing to our intelligence briefings!');
+      setMessage(data.message || 'Thanks for subscribing!');
       setEmail('');
     } catch (err: any) {
       setStatus('error');
@@ -66,337 +114,156 @@ export default function Footer({
 
   return (
     <>
-      {/* Floating Action Buttons (WhatsApp + Scroll Up) */}
-      <FloatingActions
-        whatsappNumber={whatsappNumber}
-        whatsappMessage={whatsappMessage}
-      />
+      <FloatingActions whatsappNumber={whatsappNumber} whatsappMessage={whatsappMessage} />
 
-      {/* Main Site Footer */}
-      <footer className="site-footer">
-        <div className="container">
-          {/* ========================================================
-              NEWSLETTER SECTION
-              ======================================================== */}
-          <div className="footer-newsletter-wrap">
-            <div className="footer-newsletter-grid">
-              <div className="footer-newsletter-info">
-                <span className="footer-newsletter-tag">
-                  <i /> NEWSLETTER &amp; BRIEFINGS
-                </span>
-                <h3 className="footer-newsletter-heading">
-                  Stay Ahead with Enterprise Intelligence
-                </h3>
-                <p className="footer-newsletter-sub">
-                  Subscribe to receive weekly cybersecurity bulletins, zero-trust engineering insights, and professional academy updates.
-                </p>
-              </div>
-
-              <div className="footer-newsletter-form-col">
-                <form className="footer-newsletter-form" onSubmit={handleSubscribe}>
-                  <div className="footer-newsletter-input-box">
-                    <Mail size={18} className="footer-newsletter-icon" />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter corporate email address..."
-                      required
-                      disabled={status === 'loading'}
-                    />
-                    <button
-                      type="submit"
-                      className="footer-newsletter-btn"
-                      disabled={status === 'loading'}
-                    >
-                      <span>{status === 'loading' ? 'Joining...' : 'Subscribe'}</span>
-                      <ArrowRight size={15} />
-                    </button>
-                  </div>
-                  {message && (
-                    <div className={`footer-newsletter-status ${status}`}>
-                      {status === 'success' ? (
-                        <CheckCircle2 size={15} />
-                      ) : (
-                        <AlertCircle size={15} />
-                      )}
-                      <span>{message}</span>
-                    </div>
-                  )}
-                </form>
-              </div>
+      <footer className="site-footer dcs-ft">
+        <div className="dcs-ft-glow" aria-hidden="true" />
+        <div className="container dcs-ft-inner">
+          {/* CTA band */}
+          <div className="dcs-ft-cta">
+            <div className="dcs-ft-cta-copy">
+              <span className="dcs-ft-eyebrow">
+                <ShieldCheck size={14} /> Gulberg II, Lahore · Serving all of Pakistan
+              </span>
+              <p className="dcs-ft-cta-title">
+                Ready to secure and grow your <em>business</em>?
+              </p>
+              <p className="dcs-ft-cta-sub">
+                Tell us what you need. We reply with a clear scope, timeline and price, usually the same day.
+              </p>
+            </div>
+            <div className="dcs-ft-cta-actions">
+              <Link href="/contact" className="dcs-ft-btn dcs-ft-btn-gold">
+                Get a free consultation <ArrowRight size={16} />
+              </Link>
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="dcs-ft-btn dcs-ft-btn-ghost">
+                <FaWhatsapp size={17} /> WhatsApp us
+              </a>
             </div>
           </div>
 
-          {/* ========================================================
-              MAIN 4-COLUMN FOOTER (Matching Mockup Exactly)
-              ======================================================== */}
-          <div className="footer-main-grid">
-            {/* Column 1: Brand & Socials */}
-            <div className="footer-col footer-col-brand">
-              <Link href="/" className="footer-brand-header">
-                <Image
-                  src="/logo.png"
-                  alt="Dream Cyber Security Pakistan"
-                  className="footer-brand-logo-img"
-                  width={42}
-                  height={42}
-                  style={{ objectFit: 'contain' }}
-                  loading="lazy"
-                />
-                <div className="footer-brand-text">
-                  <span className="footer-brand-line1">DREAM CYBER</span>
-                  <span className="footer-brand-line2">
-                    SECURITY <small className="footer-brand-pill">PAKISTAN</small>
-                  </span>
-                </div>
+          {/* Main grid */}
+          <div className="dcs-ft-grid">
+            <div className="dcs-ft-brand">
+              <Link href="/" className="dcs-ft-logo" aria-label="Dream Cyber Security home">
+                <Image src="/logo.png" alt="" width={46} height={46} loading="lazy" />
+                <span>
+                  <strong>Dream Cyber Security</strong>
+                  <small>Pakistan</small>
+                </span>
               </Link>
-
-              <p className="footer-brand-desc">
-                Cyber Defense &amp; IT Solutions — enterprise cybersecurity, software engineering and digital growth.
+              <p className="dcs-ft-desc">
+                Cybersecurity, software, web and digital growth for Pakistani businesses, plus practical IT training at
+                DCS Academy in Lahore.
               </p>
 
-              {/* 4 Brand Rounded Social Buttons */}
-              <div className="footer-social-wrap">
-                <a
-                  href="https://www.facebook.com/profile.php?id=61595891767697"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn"
-                  aria-label="Facebook"
-                  title="Facebook"
-                >
+              <ul className="dcs-ft-contact">
+                <li>
+                  <MapPin size={16} />
+                  <span>{companyAddress}</span>
+                </li>
+                <li>
+                  <Phone size={16} />
+                  <a href={`tel:${companyPhone.replace(/\s+/g, '')}`}>{companyPhone}</a>
+                </li>
+                <li>
+                  <Mail size={16} />
+                  <a href={`mailto:${companyEmail}`}>{companyEmail}</a>
+                </li>
+              </ul>
+
+              <div className="dcs-ft-social">
+                <a href="https://www.facebook.com/profile.php?id=61595891767697" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                   <FaFacebookF size={15} />
                 </a>
-                <a
-                  href="https://www.instagram.com/dreamcybersecurityltd/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn"
-                  aria-label="Instagram"
-                  title="Instagram"
-                >
+                <a href="https://www.instagram.com/dreamcybersecurityltd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                   <FaInstagram size={16} />
                 </a>
-                <a
-                  href="https://www.linkedin.com/company/dream-cyber-security-ltd/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                >
+                <a href="https://www.linkedin.com/company/dream-cyber-security-ltd/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <FaLinkedinIn size={15} />
                 </a>
-                <a
-                  href={`https://wa.me/${whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-btn"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                >
+                <a href={waLink} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                   <FaWhatsapp size={17} />
                 </a>
               </div>
             </div>
 
-            {/* Column 2: Corporate Services */}
-            <div className="footer-col">
-              <h4 className="footer-heading">Corporate Services</h4>
-              <ul className="footer-link-list">
-                {/* <li>
-                  <Link href="/services/cybersecurity-services" className="footer-nav-link">
-                    Cybersecurity
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/web-design-development" className="footer-nav-link">
-                    Web Development
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/ai-automation-chatbot-development" className="footer-nav-link">
-                    AI Automation
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services/software-application-development" className="footer-nav-link">
-                    Software &amp; Apps
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/services" className="footer-nav-link">
-                    Digital Marketing
-                  </Link>
-                </li> */}
-                {Array.isArray(services) && services.length > 0 ? (
-                  services.map((s) => {
-                    const rawSlug = (s.slug || '').replace(/^\/services\/?/, '');
-                    const slug =
-                      rawSlug === 'cybersecurity'
-                        ? 'cybersecurity'
-                        : rawSlug === 'web-development'
-                          ? 'web-development'
-                          : rawSlug === 'software-development'
-                            ? 'software-development'
-                            : rawSlug === 'cloud-devops'
-                              ? 'cloud-devops'
-                              : rawSlug === 'ai-automation'
-                                ? 'ai-automation'
-                                // : rawSlug === 'ecommerce-development'
-                                //   ? 'ecommerce'
-                                //   : rawSlug === 'video-editing-motion-graphics'
-                                //     ? 'video-motion'
-                                //     : rawSlug === 'graphic-design-branding'
-                                //       ? 'graphic-design'
-                                : rawSlug;
-                    return (
-                      <li key={slug || s.title}>
-                        <Link href={`/services/${slug}`} className="footer-nav-link">
-                          {s.title}
-                        </Link>
-                      </li>
-                    );
-                  })
-                ) : (
-                  <>
-                    <li>
-                      <Link href="/services/cybersecurity" className="footer-nav-link">
-                        Cybersecurity Services
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/web-development" className="footer-nav-link">
-                        Web Design &amp; Development
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/software-development" className="footer-nav-link">
-                        Software &amp; App Development
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/cloud-devops" className="footer-nav-link">
-                        Cloud &amp; DevOps Solutions
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/ai-automation" className="footer-nav-link">
-                        AI Automation &amp; Chatbots
-                      </Link>
-                    </li>
-                    {/* <li>
-                      <Link href="/services/ecommerce" className="footer-nav-link">
-                        E-Commerce Development
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/video-motion" className="footer-nav-link">
-                        Video &amp; Motion Graphics
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/services/graphic-design" className="footer-nav-link">
-                        Graphic Design &amp; Branding
-                      </Link>
-                    </li> */}
-                  </>
-                )}
+            <nav className="dcs-ft-col" aria-label="Services">
+              <p className="dcs-ft-heading">Services</p>
+              <ul>
+                {serviceLinks.map((s) => (
+                  <li key={s.slug || s.title}>
+                    <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                  </li>
+                ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* Column 3: Training Academy */}
-            <div className="footer-col">
-              <h4 className="footer-heading">Training Academy</h4>
-              <ul className="footer-link-list">
-                {Array.isArray(courses) && courses.length > 0 ? (
-                  courses.map((c) => {
-                    const slug = (c.slug || '').replace(/^\/courses\/?/, '');
-                    return (
-                      <li key={slug || c.title}>
-                        <Link href={`/courses/${slug}`} className="footer-nav-link">
-                          {c.title}
-                        </Link>
-                      </li>
-                    );
-                  })
-                ) : (
-                  <>
-                    <li>
-                      <Link href="/courses/ai-automation" className="footer-nav-link">
-                        AI Automation &amp; Agents
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/courses/web-development" className="footer-nav-link">
-                        Enterprise Web Dev
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/courses/graphic-designing-with-ai" className="footer-nav-link">
-                        Graphic Designing with AI
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/courses/video-editing-graphic-design" className="footer-nav-link">
-                        Video Editing with AI
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/courses/computer-basics" className="footer-nav-link">
-                        Computer Basics &amp; Office
-                      </Link>
-                    </li>
-                  </>
-                )}
+            <nav className="dcs-ft-col" aria-label="DCS Academy courses">
+              <p className="dcs-ft-heading">DCS Academy</p>
+              <ul>
+                {courseLinks.map((c) => (
+                  <li key={c.slug || c.title}>
+                    <Link href={`/courses/${c.slug}`}>{c.title}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/courses" className="dcs-ft-more">
+                    All courses <ArrowUpRight size={14} />
+                  </Link>
+                </li>
               </ul>
-            </div>
+            </nav>
 
-            {/* Column 4: Headquarters & Desk */}
-            <div className="footer-col">
-              <h4 className="footer-heading">Headquarters &amp; Desk</h4>
-              <ul className="footer-link-list footer-contact-links">
-                <li>
-                  <span className="footer-nav-plain">
-                    {companyAddress}
-                  </span>
-                </li>
-                <li>
-                  <a href={`mailto:${companyEmail}`} className="footer-nav-link">
-                    {companyEmail}
-                  </a>
-                </li>
-                <li>
-                  <a href={`tel:${companyPhone.replace(/\s+/g, '')}`} className="footer-nav-link">
-                    {companyPhone}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`https://wa.me/${whatsappNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-nav-link footer-wa-desk"
-                  >
-                    WhatsApp Desk
-                  </a>
-                </li>
+            <nav className="dcs-ft-col" aria-label="Company">
+              <p className="dcs-ft-heading">Company</p>
+              <ul>
+                {COMPANY_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
               </ul>
+            </nav>
+
+            <div className="dcs-ft-col dcs-ft-news">
+              <p className="dcs-ft-heading">Newsletter</p>
+              <p className="dcs-ft-news-sub">Security tips, tech guides and new course batches. No spam.</p>
+              <form className="dcs-ft-form" onSubmit={handleSubscribe}>
+                <label htmlFor="dcs-ft-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="dcs-ft-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  required
+                  disabled={status === 'loading'}
+                />
+                <button type="submit" disabled={status === 'loading'} aria-label="Subscribe">
+                  {status === 'loading' ? '…' : <ArrowRight size={17} />}
+                </button>
+              </form>
+              {message && (
+                <p className={`dcs-ft-status is-${status}`} role="status">
+                  {status === 'success' ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
+                  <span>{message}</span>
+                </p>
+              )}
             </div>
           </div>
 
-          {/* ========================================================
-              FOOTER BOTTOM BAR
-              ======================================================== */}
-          <div className="footer-bottom">
-            <div className="footer-copyright">
-              &copy; {new Date().getFullYear()} Dream Cyber Security Pakistan. All Rights Reserved.
-            </div>
-            <div className="footer-legal-links">
+          {/* Bottom bar */}
+          <div className="dcs-ft-bottom">
+            <p>&copy; {new Date().getFullYear()} Dream Cyber Security Pakistan. All rights reserved.</p>
+            <div className="dcs-ft-legal">
               <Link href="/privacy">Privacy Policy</Link>
               <Link href="/terms">Terms of Service</Link>
-              <Link href="/faq">FAQ</Link>
+              <Link href="/sitemap.xml" prefetch={false}>
+                Sitemap
+              </Link>
             </div>
           </div>
         </div>

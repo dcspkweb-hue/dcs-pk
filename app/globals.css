@@ -2378,379 +2378,6 @@ details.faq-item[open] {
   background: #00f0ff !important;
 }
 
-/* Footer Base Styles */
-.site-footer {
-  background: #141133;
-  border-top: 1px solid rgba(63, 57, 131, 0.7);
-  padding: clamp(3rem, 5vh, 4.5rem) 0 clamp(1.5rem, 2.5vh, 2rem) 0;
-  margin-top: 0;
-  position: relative;
-  color: #c9c6e6;
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(249, 172, 67, 0.5), transparent);
-}
-
-/* Newsletter Section */
-.footer-newsletter-wrap {
-  background: radial-gradient(circle at 10% 10%, rgba(249, 172, 67, 0.12), transparent 50%), linear-gradient(135deg, rgba(34, 30, 84, 0.95), rgba(20, 17, 51, 0.98));
-  border: 1px solid rgba(249, 172, 67, 0.28);
-  border-radius: 24px;
-  padding: clamp(1.8rem, 3.5vw, 2.5rem);
-  margin-bottom: clamp(2.5rem, 4.5vh, 3.5rem);
-  box-shadow: 0 24px 50px -20px rgba(10, 8, 30, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.footer-newsletter-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
-}
-
-.footer-newsletter-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold, #f9ac43);
-  margin-bottom: 8px;
-}
-
-.footer-newsletter-tag i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold, #f9ac43);
-  box-shadow: 0 0 8px var(--gold, #f9ac43);
-}
-
-.footer-newsletter-heading {
-  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.25;
-  margin-bottom: 6px;
-  letter-spacing: -0.01em;
-}
-
-.footer-newsletter-sub {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #c9c6e6;
-  max-width: 540px;
-}
-
-.footer-newsletter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.footer-newsletter-input-box {
-  display: flex;
-  align-items: center;
-  background: rgba(20, 17, 51, 0.9);
-  border: 1.5px solid rgba(249, 172, 67, 0.35);
-  border-radius: 99px;
-  padding: 5px 6px 5px 16px;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-
-.footer-newsletter-input-box:focus-within {
-  border-color: var(--gold, #f9ac43);
-  box-shadow: 0 0 0 3px rgba(249, 172, 67, 0.2);
-}
-
-.footer-newsletter-icon {
-  color: var(--gold, #f9ac43);
-  flex-shrink: 0;
-  margin-right: 10px;
-}
-
-.footer-newsletter-input-box input {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #ffffff;
-  font-size: 0.92rem;
-  width: 100%;
-  font-family: inherit;
-}
-
-.footer-newsletter-input-box input::placeholder {
-  color: rgba(201, 198, 230, 0.6);
-}
-
-.footer-newsletter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #f9ac43, #e08a12);
-  color: #1c1949;
-  border: none;
-  border-radius: 99px;
-  padding: 10px 20px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-  font-family: inherit;
-}
-
-.footer-newsletter-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px -4px rgba(249, 172, 67, 0.5);
-}
-
-.footer-newsletter-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.footer-newsletter-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  padding-left: 12px;
-}
-
-.footer-newsletter-status.success {
-  color: #4ade80;
-}
-
-.footer-newsletter-status.error {
-  color: #f87171;
-}
-
-/* 4-Column Main Grid Matching Mockup */
-.footer-main-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-  gap: clamp(2rem, 3.5vw, 3.5rem);
-}
-
-/* Brand Column */
-.footer-brand-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  margin-bottom: 18px;
-}
-
-.footer-brand-logo-img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.footer-brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-brand-line1 {
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-}
-
-.footer-brand-line2 {
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.02em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  line-height: 1.1;
-}
-
-.footer-brand-pill {
-  background: var(--gold, #f9ac43);
-  color: #1c1949;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
-  border-radius: 4px;
-  display: inline-block;
-  line-height: 1.2;
-}
-
-.footer-brand-desc {
-  color: #c9c6e6;
-  font-size: 14px;
-  line-height: 1.7;
-  max-width: 320px;
-  margin-bottom: 22px;
-}
-
-/* Social Buttons (Dark Rounded Squircles with Gold Icons) */
-.footer-social-wrap {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.footer-social-btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--gold, #f9ac43);
-  transition: all 0.25s ease;
-  text-decoration: none;
-}
-
-.footer-social-btn:hover {
-  background: var(--gold, #f9ac43);
-  color: #1c1949;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px -4px rgba(249, 172, 67, 0.45);
-}
-
-/* Columns Typography */
-.footer-heading {
-  margin-bottom: 18px;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.footer-link-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.footer-nav-link {
-  color: #c9c6e6;
-  font-size: 14.5px;
-  line-height: 1.4;
-  text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-  display: inline-block;
-}
-
-.footer-nav-link:hover {
-  color: var(--gold, #f9ac43);
-  transform: translateX(2px);
-}
-
-.footer-nav-plain {
-  color: #c9c6e6;
-  font-size: 14.5px;
-  line-height: 1.4;
-}
-
-.footer-wa-desk {
-  color: #25d366 !important;
-  font-weight: 600;
-}
-
-.footer-wa-desk:hover {
-  color: #4ade80 !important;
-}
-
-/* Bottom Copyright Bar */
-.footer-bottom {
-  max-width: 1320px;
-  margin: 50px auto 0;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-size: 13.5px;
-  color: #c9c6e6;
-}
-
-.footer-legal-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.footer-legal-links a {
-  color: #c9c6e6;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.footer-legal-links a:hover {
-  color: var(--gold, #f9ac43);
-}
-
-/* Responsive Footer */
-@media (max-width: 1024px) {
-  .footer-newsletter-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .footer-main-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-main-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .footer-newsletter-wrap {
-    padding: 1.5rem 1.25rem;
-    border-radius: 18px;
-  }
-
-  .footer-newsletter-input-box {
-    flex-direction: column;
-    padding: 10px 14px;
-    border-radius: 18px;
-    gap: 10px;
-  }
-
-  .footer-newsletter-input-box input {
-    width: 100%;
-  }
-
-  .footer-newsletter-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .footer-bottom {
-    margin-top: 35px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
 /* Admin Login Layout & Card */
 .admin-login-layout {
   --navy-900: #1c1949;
@@ -3688,127 +3315,6 @@ details.faq-item[open] {
     letter-spacing: 1.8px !important;
   }
 
-  /* Mobile Footer - Premium Cyber/Enterprise Layout */
-  .site-footer {
-    padding: 3.25rem 0 calc(90px + env(safe-area-inset-bottom, 0px)) 0 !important;
-    margin-top: 3.5rem !important;
-    background: linear-gradient(180deg, #161339 0%, #0d0a24 100%) !important;
-  }
-
-  .footer-main-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 1.75rem !important;
-  }
-
-  /* Col 1 Brand */
-  .footer-col-brand {
-    text-align: center !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    padding-bottom: 0.25rem !important;
-  }
-
-  .footer-brand-logo {
-    justify-content: center !important;
-    margin-bottom: 0.85rem !important;
-  }
-
-  .footer-brand-desc {
-    font-size: 0.88rem !important;
-    line-height: 1.55 !important;
-    max-width: 380px !important;
-    margin: 0 auto 1.25rem auto !important;
-    text-align: center !important;
-  }
-
-  .footer-social-wrap {
-    justify-content: center !important;
-    gap: 12px !important;
-  }
-
-  .footer-social-btn {
-    width: 44px !important;
-    height: 44px !important;
-    border-radius: 12px !important;
-  }
-
-  /* Services & Academy in a Clean 2-Column Mobile Grid */
-  .footer-nav-columns {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 1.25rem 1rem !important;
-    padding: 1.25rem 0 !important;
-    border-top: 1px solid rgba(185, 221, 235, 0.12) !important;
-    border-bottom: 1px solid rgba(185, 221, 235, 0.12) !important;
-  }
-
-  .footer-heading {
-    font-size: 0.92rem !important;
-    font-weight: 700 !important;
-    color: #fff !important;
-    margin-bottom: 0.75rem !important;
-    letter-spacing: 0.2px !important;
-  }
-
-  .footer-link-list {
-    gap: 0.65rem !important;
-  }
-
-  .footer-nav-link {
-    font-size: 0.8rem !important;
-    line-height: 1.35 !important;
-    padding: 2px 0 !important;
-  }
-
-  .footer-view-all-link {
-    font-size: 0.8rem !important;
-  }
-
-  /* Contact Column Card */
-  .footer-col-contact {
-    background: rgba(39, 36, 96, 0.45) !important;
-    border: 1px solid rgba(185, 221, 235, 0.18) !important;
-    border-radius: 14px !important;
-    padding: 1.25rem !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
-  }
-
-  .footer-col-contact .footer-heading {
-    margin-bottom: 0.85rem !important;
-  }
-
-  .footer-contact-list {
-    gap: 0.75rem !important;
-  }
-
-  .footer-contact-item {
-    font-size: 0.84rem !important;
-    min-height: 32px !important;
-  }
-
-  /* Footer Bottom */
-  .footer-bottom {
-    margin-top: 2rem !important;
-    padding-top: 1.5rem !important;
-    flex-direction: column !important;
-    text-align: center !important;
-    gap: 1rem !important;
-  }
-
-  .footer-copyright {
-    font-size: 0.78rem !important;
-    line-height: 1.5 !important;
-    color: rgba(247, 244, 238, 0.6) !important;
-  }
-
-  .footer-legal-links {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 0.5rem 0.85rem !important;
-    font-size: 0.8rem !important;
-  }
 }
 
 /* Extra Small Phone Screens (<= 480px) */
@@ -3919,26 +3425,6 @@ details.faq-item[open] {
     height: 42px !important;
   }
 
-  /* Footer 480px refinements */
-  .footer-nav-columns {
-    gap: 1rem 0.75rem !important;
-  }
-
-  .footer-nav-link {
-    font-size: 0.76rem !important;
-  }
-
-  .footer-heading {
-    font-size: 0.86rem !important;
-  }
-
-  .footer-col-contact {
-    padding: 1rem !important;
-  }
-
-  .footer-contact-item {
-    font-size: 0.8rem !important;
-  }
 }
 
 
@@ -4692,7 +4178,7 @@ footer.site-footer {
 }
 
 /* ==========================================================================
-   DCS INTERACTIVE SERVICES SHOWCASE (White BG + Navy Blue, Gold & Black)
+   DCS INTERACTIVE SERVICES SHOWCASE (White section, navy & gold accents, live poster)
    ========================================================================== */
 .dcs-services-showcase {
   position: relative;
@@ -4706,11 +4192,26 @@ footer.site-footer {
   border-bottom: 2px solid rgba(249, 172, 67, 0.45);
   border-radius: 40px;
   overflow: hidden;
+  isolation: isolate;
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.35);
 }
 
-.dcs-svc-glow {
-  display: none;
+/* Slow drifting gold/indigo light behind the content */
+.dcs-svc-aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(28% 32% at 30% 30%, rgba(249, 172, 67, 0.12), transparent 70%),
+    radial-gradient(30% 34% at 72% 68%, rgba(58, 63, 184, 0.07), transparent 70%);
+  filter: blur(20px);
+  animation: dcsSvcAurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes dcsSvcAurora {
+  from { transform: translate3d(-4%, -3%, 0) rotate(0deg); }
+  to { transform: translate3d(4%, 3%, 0) rotate(8deg); }
 }
 
 .dcs-svc-head {
@@ -4793,67 +4294,74 @@ footer.site-footer {
 
 .dcs-svc-grid {
   display: grid;
-  grid-template-columns: minmax(360px, 1.1fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(360px, 1.05fr) minmax(360px, 1fr);
   gap: clamp(1.25rem, 2.5vw, 2rem);
   align-items: stretch;
 }
 
+/* Tabs stretch so the list is as tall as the spotlight card */
 .dcs-svc-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 
 .dcs-svc-tab {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
   text-align: left;
   cursor: pointer;
   background: #f8fafc;
   border: 1.5px solid #e2e8f0;
   color: #111827;
-  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.dcs-svc-tab:hover {
-  background: #28245f;
-  border-color: #28245f;
-  color: #ffffff;
+.dcs-svc-tab:hover:not(.is-active) {
+  border-color: #f9ac43;
+  background: #fffaf0;
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px -10px rgba(28, 25, 73, 0.45);
+}
+
+.dcs-svc-tab:focus-visible {
+  outline: 2px solid #3a3fb8;
+  outline-offset: 2px;
 }
 
 .dcs-svc-tab.is-active {
   background: linear-gradient(135deg, #28245f 0%, #1c1949 100%);
   border-color: #f9ac43;
   box-shadow: 0 14px 28px -10px rgba(28, 25, 73, 0.45), 0 0 0 1px rgba(249, 172, 67, 0.5);
-  color: #ffffff;
   transform: translateY(-2px);
 }
 
 .dcs-svc-tab-ic {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   background: #eef2ff;
+  border: 1px solid transparent;
   color: #3a3fb8;
-  transition: background 0.22s ease, color 0.22s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dcs-svc-tab:hover .dcs-svc-tab-ic {
-  background: rgba(249, 172, 67, 0.2);
-  color: #f9ac43;
+  transform: rotate(-6deg) scale(1.06);
 }
 
 .dcs-svc-tab.is-active .dcs-svc-tab-ic {
   background: #f9ac43;
+  border-color: #f9ac43;
   color: #1c1949;
 }
 
@@ -4865,30 +4373,23 @@ footer.site-footer {
 }
 
 .dcs-svc-tab-text strong {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.25;
   color: #111827;
-  transition: color 0.22s ease;
 }
 
-.dcs-svc-tab:hover .dcs-svc-tab-text strong,
 .dcs-svc-tab.is-active .dcs-svc-tab-text strong {
   color: #ffffff;
 }
 
 .dcs-svc-tab-text small {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: #475569;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 2px;
-  transition: color 0.22s ease;
-}
-
-.dcs-svc-tab:hover .dcs-svc-tab-text small {
-  color: #cbd5e1;
+  margin-top: 3px;
 }
 
 .dcs-svc-tab.is-active .dcs-svc-tab-text small {
@@ -4899,35 +4400,154 @@ footer.site-footer {
   color: #64748b;
   opacity: 0.45;
   flex-shrink: 0;
-  transition: transform 0.22s ease, opacity 0.22s ease, color 0.22s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
 }
 
-.dcs-svc-tab:hover .dcs-svc-tab-arrow,
+.dcs-svc-tab:hover .dcs-svc-tab-arrow {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
 .dcs-svc-tab.is-active .dcs-svc-tab-arrow {
   opacity: 1;
   color: #f9ac43;
-  transform: translateX(2px);
+  transform: translateX(3px);
+}
+
+/* Autoplay progress line along the bottom of the active tab.
+   Runs only while the section is on screen and the pointer is not over the grid. */
+.dcs-svc-tab-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: #f9ac43;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: dcsSvcProgress 6s linear forwards;
+  animation-play-state: paused;
+}
+
+.dcs-services-showcase.is-inview .dcs-svc-grid:not(:hover):not(:focus-within) .dcs-svc-tab-progress {
+  animation-play-state: running;
+}
+
+@keyframes dcsSvcProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .dcs-svc-spotlight {
   display: flex;
+  min-width: 0;
 }
 
 .dcs-svc-card {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.5rem, 2.6vw, 2.2rem);
-  border-radius: 24px;
+  border-radius: 26px;
   background:
-    radial-gradient(circle at 95% 5%, rgba(249, 172, 67, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 95% 95%, rgba(249, 172, 67, 0.12) 0%, transparent 45%),
     #ffffff;
   border: 1.5px solid rgba(249, 172, 67, 0.55);
-  border-top: 5px solid #f9ac43;
   box-shadow: 0 24px 55px -18px rgba(28, 25, 73, 0.16), 0 8px 24px -10px rgba(249, 172, 67, 0.22);
+}
+
+/* Gold particles drifting up inside the card (60px/90px tiles loop at 180px) */
+.dcs-svc-particles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 180px);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(249, 172, 67, 0.55) 1.3px, transparent 1.9px),
+    radial-gradient(circle, rgba(249, 172, 67, 0.35) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(58, 63, 184, 0.18) 1.6px, transparent 2.4px);
+  background-size: 60px 60px, 90px 90px, 90px 90px;
+  background-position: 8px 14px, 47px 61px, 22px 38px;
+  animation: dcsCardParticles 16s linear infinite, dcsCardTwinkle 4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Poster area: full square poster centred over a blurred copy of itself */
+.dcs-svc-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #120f33;
+  border-bottom: 1px solid rgba(249, 172, 67, 0.35);
+  animation: dcsSvcFadeIn 0.6s ease both;
+}
+
+.dcs-svc-media-backdrop {
+  object-fit: cover;
+  filter: blur(22px) saturate(1.3) brightness(0.6);
+  transform: scale(1.2);
+}
+
+.dcs-svc-media-frame {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.8), 0 0 0 5px rgba(249, 172, 67, 0.18);
+  animation: dcsSvcPosterIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dcs-svc-media-img {
+  object-fit: cover;
+}
+
+.dcs-svc-media .dcs-svc-live-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+}
+
+.dcs-svc-media .dcs-svc-card-icon {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+}
+
+@keyframes dcsSvcFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dcsSvcPosterIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.dcs-svc-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem) clamp(1.25rem, 2.4vw, 2rem) clamp(1.4rem, 2.4vw, 1.9rem);
+  animation: dcsSvcBodyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dcsSvcBodyIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .dcs-svc-card-top {
@@ -4942,87 +4562,78 @@ footer.site-footer {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 12px;
   border-radius: 99px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   color: #1c1949;
-  background: #fff7e8;
-  border: 1px solid rgba(249, 172, 67, 0.65);
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  box-shadow: 0 8px 18px -8px rgba(249, 172, 67, 0.8);
 }
 
 .dcs-svc-live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #e08a12;
-  box-shadow: 0 0 0 3px rgba(249, 172, 67, 0.25);
+  background: #1c1949;
+  animation: dcsSvcPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dcsSvcPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(28, 25, 73, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(28, 25, 73, 0); }
 }
 
 .dcs-svc-card-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #28245f, #1c1949);
-  color: #f9ac43;
-  box-shadow: 0 12px 24px -8px rgba(28, 25, 73, 0.4);
+  background: linear-gradient(135deg, #312c7c, #1c1949);
+  border: 1px solid rgba(249, 172, 67, 0.55);
+  color: #ffd27a;
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.6);
 }
 
 .dcs-svc-card-heading {
   font-family: var(--font-display), 'Cinzel', serif;
-  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   color: #1c1949;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.55rem;
 }
 
 .dcs-svc-card-desc {
   color: #1f2937;
-  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
-  line-height: 1.65;
-  margin: 0 0 1.25rem;
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.6;
+  margin: 0 0 1rem;
 }
 
-.dcs-svc-deliverables {
-  padding: 1rem 1.2rem;
-  border-radius: 14px;
-  background: #fffaf0;
-  border: 1px solid rgba(249, 172, 67, 0.38);
-  border-left: 3.5px solid #f9ac43;
-  margin-bottom: 1.35rem;
-}
-
-.dcs-svc-deliv-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #3a3fb8;
-  margin-bottom: 0.6rem;
-}
-
+/* Deliverables as gold-outlined chips */
 .dcs-svc-points {
   list-style: none;
-  margin: 0;
+  margin: 0 0 1.35rem;
   padding: 0;
-  display: grid;
-  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .dcs-svc-points li {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.94rem;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #111827;
+  background: #fffaf0;
+  border: 1px solid rgba(249, 172, 67, 0.45);
 }
 
 .dcs-svc-check {
@@ -5035,6 +4646,7 @@ footer.site-footer {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  margin-top: auto;
 }
 
 .dcs-svc-btn-primary {
@@ -5045,15 +4657,15 @@ footer.site-footer {
   border-radius: 99px;
   font-weight: 700;
   font-size: 0.95rem;
-  color: #111827;
+  color: #1c1949;
   background: linear-gradient(135deg, #ffd27a, #f9ac43);
-  box-shadow: 0 10px 26px -8px rgba(249, 172, 67, 0.55);
+  box-shadow: 0 10px 26px -8px rgba(249, 172, 67, 0.65);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dcs-svc-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -6px rgba(249, 172, 67, 0.7);
+  box-shadow: 0 16px 32px -6px rgba(249, 172, 67, 0.8);
 }
 
 .dcs-svc-btn-secondary {
@@ -5066,12 +4678,23 @@ footer.site-footer {
   color: #1c1949;
   background: #ffffff;
   border: 1.5px solid #1c1949;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .dcs-svc-btn-secondary:hover {
   background: #1c1949;
   color: #f9ac43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-svc-aurora,
+  .dcs-svc-particles,
+  .dcs-svc-live-dot,
+  .dcs-svc-media,
+  .dcs-svc-media-frame,
+  .dcs-svc-body {
+    animation: none;
+  }
 }
 
 @media (max-width: 960px) {
@@ -5110,7 +4733,8 @@ footer.site-footer {
     border-radius: 99px;
     gap: 8px;
   }
-  .dcs-svc-tab.is-active {
+  .dcs-svc-tab.is-active,
+  .dcs-svc-tab:hover:not(.is-active) {
     transform: none;
   }
   .dcs-svc-tab-ic {
@@ -5130,11 +4754,17 @@ footer.site-footer {
 
 @media (max-width: 600px) {
   .dcs-svc-card {
-    padding: 1.25rem;
     border-radius: 20px;
   }
-  .dcs-svc-card-top {
-    margin-bottom: 0.75rem;
+  .dcs-svc-media {
+    aspect-ratio: 1 / 1;
+  }
+  .dcs-svc-media-frame {
+    top: 0;
+    bottom: 0;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
   }
   .dcs-svc-live-badge {
     white-space: nowrap;
@@ -5143,26 +4773,24 @@ footer.site-footer {
     letter-spacing: 0.06em;
   }
   .dcs-svc-card-icon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
   }
+  .dcs-svc-body {
+    padding: 1.15rem 1.15rem 1.3rem;
+  }
   .dcs-svc-card-heading {
-    font-size: 1.32rem;
-    line-height: 1.25;
+    font-size: 1.25rem;
     margin-bottom: 0.5rem;
   }
   .dcs-svc-card-desc {
     font-size: 0.9rem;
     line-height: 1.55;
-    margin-bottom: 1rem;
-  }
-  .dcs-svc-deliverables {
-    padding: 0.85rem 1rem;
-    margin-bottom: 1rem;
   }
   .dcs-svc-points li {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
+    padding: 6px 10px;
   }
   .dcs-svc-btn-primary,
   .dcs-svc-btn-secondary {
@@ -6211,14 +5839,13 @@ footer.site-footer {
   padding: 0 !important;
 }
 
-/* Stacking section wrapper (Universal across Services, Academy, Company, Insights, Contact) */
+/* Content sections flow in normal document order so text stays readable while scrolling */
 .dcs-stacked-section,
 .dcs-services-root-deck .dcs-stacked-section {
-  position: sticky;
-  top: 0;
+  position: relative;
+  top: auto;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -6522,6 +6149,19 @@ footer.site-footer {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Service artwork: square poster shown in full, no notch so corner logo stays visible */
+.dcs-services-root-deck .visual.has-photo {
+  aspect-ratio: 1 / 1 !important;
+  clip-path: none !important;
+  border-radius: 24px;
+  background: #1c1949;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dcs-services-root-deck .visual.has-photo .service-detail-photo {
+  object-fit: cover;
 }
 
 .dcs-services-root-deck .shield-wrap {
@@ -19796,4 +19436,1573 @@ body.mobile-menu-open {
   border: none;
   border-top: 1.5px solid var(--grey-200);
   margin: 3rem 0;
+}
+
+/* =====================================================================
+   PREMIUM CARD SYSTEM (public site only)
+   Gold cards with white floating particles, navy-blue and white text.
+   ::before = particle layer, ::after = top accent bar on hover.
+   (.svc only gets the accent bar and icon motion; it keeps its own look.)
+   ===================================================================== */
+#main-content .step,
+#main-content .hm .pillar,
+#main-content .cap-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(80% 70% at 100% 100%, rgba(214, 120, 18, 0.45), transparent 60%),
+    linear-gradient(145deg, #ffd27a 0%, #fbb54f 45%, #f09a2a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 24px 48px -26px rgba(240, 154, 42, 0.75),
+    0 12px 26px -20px rgba(28, 25, 73, 0.35);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    opacity 0.8s ease;
+}
+
+/* White particles drifting upward (same feel as the hero particle field).
+   Tiles are 60px and 90px, so moving 180px loops seamlessly. */
+#main-content .step::before,
+#main-content .hm .pillar::before,
+#main-content .cap-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 180px);
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.4px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 2px, transparent 2.8px);
+  background-size: 60px 60px, 90px 90px, 90px 90px;
+  background-position: 8px 14px, 47px 61px, 22px 38px;
+  animation: dcsCardParticles 16s linear infinite, dcsCardTwinkle 4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes dcsCardParticles {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -180px, 0); }
+}
+
+@keyframes dcsCardTwinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+#main-content .svc {
+  border-color: rgba(28, 25, 73, 0.07);
+}
+
+/* Accent bar: clipped to the card's own rounded corners */
+#main-content .step::after,
+#main-content .hm .pillar::after,
+#main-content .cap-card::after,
+#main-content .svc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, #1c1949, #3a3fb8 55%, #ffffff) left top / 0% 3px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  #main-content .step:hover,
+  #main-content .hm .pillar:hover,
+  #main-content .cap-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 0 40px rgba(255, 255, 255, 0.25),
+      0 34px 60px -26px rgba(240, 154, 42, 0.85),
+      0 18px 34px -22px rgba(28, 25, 73, 0.45);
+  }
+
+  #main-content .svc:hover {
+    border-color: rgba(249, 172, 67, 0.55);
+  }
+
+  #main-content .step:hover::after,
+  #main-content .hm .pillar:hover::after,
+  #main-content .cap-card:hover::after,
+  #main-content .svc:hover::after {
+    background-size: 100% 3px;
+  }
+}
+
+/* Text: navy-blue headings, deep blue body copy */
+#main-content .step h3,
+#main-content .step h4,
+#main-content .cap-card h3,
+#main-content .hm .pillar b {
+  color: #1c1949;
+}
+
+#main-content .step p,
+#main-content .cap-card p,
+#main-content .hm .pillar small {
+  color: #2f2a78;
+}
+
+/* Icons: navy tiles with white glyphs */
+#main-content .hm .step .ic.gold,
+#main-content .hm .pillar .ic,
+#main-content .cap-card .cap-ic,
+#main-content .step .step-ic {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #3a3fb8, #1c1949) !important;
+  box-shadow: 0 12px 24px -10px rgba(28, 25, 73, 0.65);
+}
+
+#main-content .hm .step .ic.gold svg,
+#main-content .hm .pillar .ic svg,
+#main-content .cap-card .cap-ic svg,
+#main-content .step .step-ic svg {
+  color: #ffffff !important;
+}
+
+/* Round step icons on inner pages: white ring around the navy circle */
+#main-content .step .step-ic {
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.35), 0 0 0 8px rgba(255, 255, 255, 0.8), 0 14px 28px -10px rgba(28, 25, 73, 0.6);
+}
+
+/* Icon tiles lift and tilt slightly on hover */
+#main-content .step .ic,
+#main-content .step .step-ic,
+#main-content .hm .pillar .ic,
+#main-content .cap-card .cap-ic,
+#main-content .svc .svc-ic {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+@media (hover: hover) {
+  #main-content .step:hover .ic,
+  #main-content .step:hover .step-ic,
+  #main-content .hm .pillar:hover .ic,
+  #main-content .cap-card:hover .cap-ic,
+  #main-content .svc:hover .svc-ic {
+    transform: translateY(-3px) rotate(-6deg) scale(1.07);
+  }
+}
+
+/* Home process numbers: white outline at rest, solid white on hover */
+#main-content .hm .step .n {
+  line-height: 1;
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.85);
+  transition: -webkit-text-stroke-color 0.35s ease, color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  #main-content .hm .step:hover .n {
+    color: #ffffff;
+    -webkit-text-stroke-color: #ffffff;
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+/* Inner page step numbers: white pill with navy text */
+#main-content .step .step-n {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #1c1949;
+  background: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content .step::before,
+  #main-content .hm .pillar::before,
+  #main-content .cap-card::before {
+    animation: none;
+  }
+
+  #main-content .step,
+  #main-content .hm .pillar,
+  #main-content .cap-card,
+  #main-content .step::after,
+  #main-content .hm .pillar::after,
+  #main-content .cap-card::after,
+  #main-content .svc::after,
+  #main-content .step .ic,
+  #main-content .step .step-ic,
+  #main-content .hm .pillar .ic,
+  #main-content .cap-card .cap-ic,
+  #main-content .svc .svc-ic {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Cards sitting on a gold section (home .hm.yellow): flip to navy cards
+   with gold particles and white text so they stand out from the gold.
+   --------------------------------------------------------------------- */
+#main-content .hm.yellow .pillar,
+#main-content .hm.yellow .step,
+#main-content .hm.yellow .cap-card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgba(249, 172, 67, 0.28), transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, rgba(58, 63, 184, 0.55), transparent 60%),
+    linear-gradient(145deg, #312c7c 0%, #28245f 50%, #1c1949 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 46px -24px rgba(28, 25, 73, 0.75);
+}
+
+#main-content .hm.yellow .pillar::before,
+#main-content .hm.yellow .step::before,
+#main-content .hm.yellow .cap-card::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 210, 122, 0.95) 1.4px, transparent 2px),
+    radial-gradient(circle, rgba(249, 172, 67, 0.75) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 198, 94, 0.55) 2px, transparent 2.8px);
+}
+
+#main-content .hm.yellow .pillar::after,
+#main-content .hm.yellow .step::after,
+#main-content .hm.yellow .cap-card::after {
+  background-image: linear-gradient(90deg, #f9ac43, #ffd27a 55%, #ffffff);
+}
+
+@media (hover: hover) {
+  #main-content .hm.yellow .pillar:hover,
+  #main-content .hm.yellow .step:hover,
+  #main-content .hm.yellow .cap-card:hover {
+    border-color: rgba(249, 172, 67, 0.7);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -50px 80px -50px rgba(249, 172, 67, 0.45),
+      0 34px 60px -26px rgba(28, 25, 73, 0.8);
+  }
+}
+
+#main-content .hm.yellow .pillar b,
+#main-content .hm.yellow .step h3,
+#main-content .hm.yellow .cap-card h3 {
+  color: #ffffff;
+}
+
+#main-content .hm.yellow .pillar small,
+#main-content .hm.yellow .step p,
+#main-content .hm.yellow .cap-card p {
+  color: #d6d3f0;
+}
+
+/* Gold icon tiles with navy glyphs on the navy cards */
+#main-content .hm.yellow .pillar .ic,
+#main-content .hm.yellow .step .ic,
+#main-content .hm.yellow .cap-card .cap-ic {
+  color: #1c1949 !important;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43) !important;
+  box-shadow: 0 10px 22px -8px rgba(240, 154, 42, 0.8);
+}
+
+#main-content .hm.yellow .pillar .ic svg,
+#main-content .hm.yellow .step .ic svg,
+#main-content .hm.yellow .cap-card .cap-ic svg {
+  color: #1c1949 !important;
+}
+
+/* ---------------------------------------------------------------------
+   Service detail: question-led content blocks and related links
+   --------------------------------------------------------------------- */
+.dcs-services-root-deck .service-detail-scope-desc + .service-detail-scope-desc {
+  margin-top: -14px;
+}
+
+.dcs-services-root-deck .service-detail-qa {
+  display: grid;
+  gap: 14px;
+  margin: 6px 0 30px;
+}
+
+.dcs-services-root-deck .service-detail-qa-item {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.08);
+  border-left: 4px solid #f9ac43;
+  box-shadow: 0 14px 30px -24px rgba(28, 25, 73, 0.35);
+}
+
+.dcs-services-root-deck .service-detail-qa-item h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--navy-800, #1c1949);
+}
+
+.dcs-services-root-deck .service-detail-qa-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--navy-700, #28245f);
+}
+
+.dcs-services-root-deck .service-related-head {
+  margin-bottom: 22px;
+}
+
+.dcs-services-root-deck .service-related-head h2 {
+  margin-top: 10px;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+  color: var(--navy-800, #1c1949);
+}
+
+.dcs-services-root-deck .service-related-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.dcs-services-root-deck .service-related-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 48px 20px 20px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.08);
+  box-shadow: 0 16px 34px -26px rgba(28, 25, 73, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dcs-services-root-deck .service-related-card:hover {
+  transform: translateY(-4px);
+  border-color: #f9ac43;
+  box-shadow: 0 24px 40px -24px rgba(240, 154, 42, 0.6);
+}
+
+.dcs-services-root-deck .service-related-kind {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1c1949;
+  background: rgba(249, 172, 67, 0.18);
+}
+
+.dcs-services-root-deck .service-related-card.is-course .service-related-kind {
+  color: #ffffff;
+  background: #28245f;
+}
+
+.dcs-services-root-deck .service-related-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-800, #1c1949);
+}
+
+.dcs-services-root-deck .service-related-arrow {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  color: #f9ac43;
+  transition: transform 0.25s ease;
+}
+
+.dcs-services-root-deck .service-related-card:hover .service-related-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 768px) {
+  .dcs-services-root-deck .service-detail-qa-item {
+    padding: 14px 16px;
+  }
+  .dcs-services-root-deck .service-detail-qa-item h3 {
+    font-size: 15.5px;
+  }
+  .dcs-services-root-deck .service-detail-qa-item p {
+    font-size: 14px;
+  }
+}
+
+/* =====================================================================
+   PROJECT SHOWCASE PAGES (/portfolio/[slug]) and "What we build" grid
+   ===================================================================== */
+.dcs-project {
+  background: #f6f7fb;
+  color: #1c1949;
+}
+
+.dcs-project-hero {
+  position: relative;
+  padding: clamp(7rem, 12vh, 8.5rem) 0 clamp(3rem, 6vh, 4.5rem);
+  background:
+    radial-gradient(rgba(28, 25, 73, 0.05) 1.2px, transparent 1.3px) 0 0 / 26px 26px,
+    radial-gradient(circle at 88% 10%, rgba(249, 172, 67, 0.22), transparent 45%),
+    #ffffff;
+  border-bottom: 2px solid rgba(249, 172, 67, 0.45);
+}
+
+.dcs-project-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.dcs-project-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.dcs-project-crumbs a {
+  color: #3a3fb8;
+  text-decoration: none;
+}
+
+.dcs-project-crumbs a:hover {
+  text-decoration: underline;
+}
+
+.dcs-project-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #fff7e8;
+  border: 1px solid rgba(249, 172, 67, 0.6);
+  color: #1c1949;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dcs-project-hero h1 {
+  font-family: var(--font-display), 'Cinzel', serif;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1c1949;
+  margin: 16px 0 14px;
+}
+
+.dcs-project-lead {
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+  color: #28245f;
+  max-width: 640px;
+  margin: 0 0 22px;
+}
+
+.dcs-project-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dcs-project-facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.08);
+  box-shadow: 0 12px 26px -22px rgba(28, 25, 73, 0.4);
+  font-size: 14px;
+  font-weight: 700;
+  color: #1c1949;
+}
+
+.dcs-project-facts svg {
+  flex-shrink: 0;
+  color: #e08a12;
+  margin-top: 2px;
+}
+
+.dcs-project-facts small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.dcs-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dcs-project-btn-primary,
+.dcs-project-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dcs-project-btn-primary {
+  color: #1c1949;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  box-shadow: 0 10px 26px -8px rgba(249, 172, 67, 0.6);
+}
+
+.dcs-project-btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.dcs-project-btn-secondary {
+  color: #1c1949;
+  background: #ffffff;
+  border: 1.5px solid #1c1949;
+}
+
+.dcs-project-btn-secondary:hover {
+  background: #1c1949;
+  color: #f9ac43;
+}
+
+.dcs-project-hero-media {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid rgba(249, 172, 67, 0.55);
+  box-shadow: 0 30px 60px -28px rgba(28, 25, 73, 0.5);
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.dcs-project-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dcs-project-body {
+  padding: clamp(2.5rem, 6vh, 4rem) 0;
+}
+
+.dcs-project-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.dcs-project-article {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.07);
+  box-shadow: 0 24px 50px -36px rgba(28, 25, 73, 0.4);
+}
+
+.dcs-project-note {
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border-left: 4px solid #f9ac43;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.dcs-project-toc {
+  margin: 0 0 26px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.dcs-project-toc strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3a3fb8;
+  margin-bottom: 8px;
+}
+
+.dcs-project-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.dcs-project-toc a {
+  color: #1c1949;
+  text-decoration: none;
+}
+
+.dcs-project-toc a:hover {
+  color: #e08a12;
+}
+
+.dcs-project-prose {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #1f2937;
+}
+
+.dcs-project-prose h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #1c1949;
+  margin: 2.2rem 0 0.8rem;
+  scroll-margin-top: 110px;
+}
+
+.dcs-project-prose h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1c1949;
+  margin: 1.6rem 0 0.5rem;
+  scroll-margin-top: 110px;
+}
+
+.dcs-project-prose p {
+  margin: 0 0 1.1rem;
+}
+
+.dcs-project-prose ul,
+.dcs-project-prose ol {
+  margin: 0 0 1.3rem;
+  padding-left: 1.3rem;
+}
+
+.dcs-project-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.dcs-project-prose ul li::marker {
+  color: #f9ac43;
+}
+
+.dcs-project-prose ol li::marker {
+  color: #3a3fb8;
+  font-weight: 800;
+}
+
+.dcs-project-prose a {
+  color: #3a3fb8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(249, 172, 67, 0.7);
+  text-underline-offset: 3px;
+}
+
+.dcs-project-prose a:hover {
+  color: #e08a12;
+}
+
+.dcs-project-prose strong {
+  color: #1c1949;
+}
+
+.dcs-project-faq {
+  margin-top: 2.5rem;
+  scroll-margin-top: 110px;
+}
+
+.dcs-project-faq > h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: #1c1949;
+  margin: 0 0 1rem;
+}
+
+.dcs-project-faq details {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.1);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.dcs-project-faq details[open] {
+  border-color: #f9ac43;
+  box-shadow: 0 14px 30px -24px rgba(240, 154, 42, 0.6);
+}
+
+.dcs-project-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 48px 16px 18px;
+  position: relative;
+}
+
+.dcs-project-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.dcs-project-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  font-weight: 700;
+  color: #e08a12;
+}
+
+.dcs-project-faq details[open] summary::after {
+  content: "−";
+}
+
+.dcs-project-faq summary h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #1c1949;
+  display: inline;
+}
+
+.dcs-project-faq details p {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #28245f;
+}
+
+.dcs-project-aside {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 100px;
+}
+
+.dcs-project-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.07);
+  box-shadow: 0 18px 40px -32px rgba(28, 25, 73, 0.45);
+}
+
+.dcs-project-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1c1949;
+  margin: 0 0 12px;
+}
+
+.dcs-project-card h2 svg {
+  color: #e08a12;
+}
+
+.dcs-project-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.dcs-project-checks li {
+  display: flex;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.dcs-project-checks svg {
+  flex-shrink: 0;
+  color: #e08a12;
+  margin-top: 2px;
+}
+
+.dcs-project-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dcs-project-chips li {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #28245f;
+}
+
+.dcs-project-chips.is-light li {
+  color: #1c1949;
+  background: #fff7e8;
+  border: 1px solid rgba(249, 172, 67, 0.5);
+}
+
+.dcs-project-card.is-navy {
+  background: linear-gradient(150deg, #28245f, #1c1949);
+  border-color: rgba(249, 172, 67, 0.45);
+}
+
+.dcs-project-card.is-navy h2 {
+  color: #ffd27a;
+}
+
+.dcs-project-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dcs-project-links a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.dcs-project-links a:hover {
+  border-color: #f9ac43;
+  background: rgba(249, 172, 67, 0.12);
+}
+
+.dcs-project-links small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd27a;
+  margin-bottom: 2px;
+}
+
+.dcs-project-cities {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c9c6e6;
+}
+
+.dcs-project-more {
+  padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 5rem);
+}
+
+.dcs-project-more h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  color: #1c1949;
+  margin: 12px 0 10px;
+}
+
+.dcs-project-showcase {
+  background: #f6f7fb;
+}
+
+.dcs-project-showcase-lead {
+  max-width: 720px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #28245f;
+  margin: 0 0 24px;
+}
+
+.dcs-project-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.dcs-project-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 14px 14px 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(28, 25, 73, 0.08);
+  box-shadow: 0 18px 40px -30px rgba(28, 25, 73, 0.45);
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dcs-project-tile:hover {
+  transform: translateY(-5px);
+  border-color: #f9ac43;
+  box-shadow: 0 28px 50px -30px rgba(240, 154, 42, 0.6);
+}
+
+.dcs-project-tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 6px;
+}
+
+.dcs-project-tile-cat {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1c1949;
+  background: rgba(249, 172, 67, 0.2);
+}
+
+.dcs-project-tile strong {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1c1949;
+}
+
+.dcs-project-tile-sum {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.dcs-project-tile-more {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3a3fb8;
+}
+
+@media (max-width: 960px) {
+  .dcs-project-hero-grid,
+  .dcs-project-body-grid {
+    grid-template-columns: 1fr;
+  }
+  .dcs-project-hero-media {
+    margin: 0 auto;
+    max-width: 420px;
+  }
+  .dcs-project-aside {
+    position: static;
+  }
+  .dcs-project-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dcs-project-toc ol {
+    columns: 1;
+  }
+  .dcs-project-prose {
+    font-size: 15.5px;
+  }
+  .dcs-project-btn-primary,
+  .dcs-project-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.dcs-project-hero-copy {
+  min-width: 0;
+}
+
+/* =====================================================================
+   SITE FOOTER (sleek navy + gold)
+   ===================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+footer.site-footer.dcs-ft {
+  position: relative !important;
+  overflow: hidden;
+  margin-top: 0;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  color: #c9c6e6;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px) 0 0 / 24px 24px,
+    radial-gradient(circle at 0% 100%, rgba(58, 63, 184, 0.25), transparent 45%),
+    linear-gradient(180deg, #16133d 0%, #0d0b26 100%) !important;
+  background-color: #0d0b26 !important;
+  border-top: 0;
+}
+
+.dcs-ft::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f9ac43 30%, #ffd27a 50%, #f9ac43 70%, transparent);
+  opacity: 0.85;
+}
+
+.dcs-ft-glow {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  width: 620px;
+  height: 620px;
+  right: -180px;
+  top: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 172, 67, 0.16), transparent 62%);
+}
+
+
+.dcs-ft-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* CTA band */
+.dcs-ft-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(249, 172, 67, 0.14), rgba(58, 63, 184, 0.14)),
+    rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(249, 172, 67, 0.3);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+}
+
+.dcs-ft-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd27a;
+}
+
+.dcs-ft-cta-title {
+  margin: 10px 0 6px;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.dcs-ft-cta-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, #ffd27a, #f9ac43);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dcs-ft-cta-sub {
+  margin: 0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b9b5dc;
+}
+
+.dcs-ft-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.dcs-ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.dcs-ft-btn:hover {
+  transform: translateY(-2px);
+}
+
+.dcs-ft-btn-gold {
+  color: #1c1949;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  box-shadow: 0 12px 28px -10px rgba(249, 172, 67, 0.7);
+}
+
+.dcs-ft-btn-gold:hover {
+  color: #1c1949;
+  box-shadow: 0 16px 34px -10px rgba(249, 172, 67, 0.9);
+}
+
+.dcs-ft-btn-ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dcs-ft-btn-ghost:hover {
+  color: #ffffff;
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.12);
+}
+
+/* Main grid */
+.dcs-ft-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.1fr 1fr 0.8fr 1.2fr;
+  gap: 2.5rem 2rem;
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 2.75rem);
+}
+
+.dcs-ft-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.dcs-ft-logo img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.dcs-ft-logo strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.dcs-ft-logo small {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1c1949;
+  background: #f9ac43;
+}
+
+.dcs-ft-desc {
+  margin: 16px 0 18px;
+  max-width: 340px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #b9b5dc;
+}
+
+.dcs-ft-contact {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dcs-ft-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d9d6f2;
+}
+
+.dcs-ft-contact svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #f9ac43;
+}
+
+.dcs-ft-contact a {
+  color: #d9d6f2;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.dcs-ft-contact a:hover {
+  color: #ffd27a;
+}
+
+.dcs-ft-social {
+  display: flex;
+  gap: 10px;
+}
+
+.dcs-ft-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.dcs-ft-social a:hover {
+  transform: translateY(-3px);
+  color: #1c1949;
+  background: #f9ac43;
+  border-color: #f9ac43;
+}
+
+.dcs-ft-heading {
+  position: relative;
+  margin: 4px 0 18px;
+  padding-bottom: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.dcs-ft-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f9ac43;
+}
+
+.dcs-ft-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.dcs-ft-col a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #b9b5dc;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dcs-ft-col a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.dcs-ft-col a.dcs-ft-more {
+  color: #ffd27a;
+  font-weight: 700;
+}
+
+.dcs-ft-news-sub {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b9b5dc;
+}
+
+.dcs-ft-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dcs-ft-form:focus-within {
+  border-color: #f9ac43;
+  box-shadow: 0 0 0 3px rgba(249, 172, 67, 0.18);
+}
+
+.dcs-ft-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 10px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.dcs-ft-form input::placeholder {
+  color: #8e8ab8;
+}
+
+.dcs-ft-form button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #1c1949;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  transition: transform 0.2s ease;
+}
+
+.dcs-ft-form button:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.dcs-ft-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.dcs-ft-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dcs-ft-status svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dcs-ft-status.is-success {
+  color: #4ade80;
+}
+
+.dcs-ft-status.is-error {
+  color: #fca5a5;
+}
+
+/* Bottom bar */
+.dcs-ft-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  color: #8e8ab8;
+}
+
+.dcs-ft-bottom p {
+  margin: 0;
+}
+
+.dcs-ft-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.dcs-ft-legal a {
+  color: #b9b5dc;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dcs-ft-legal a:hover {
+  color: #ffd27a;
+}
+
+@media (max-width: 1100px) {
+  .dcs-ft-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dcs-ft-brand {
+    grid-column: 1 / -1;
+  }
+  .dcs-ft-news {
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 768px) {
+  footer.site-footer.dcs-ft {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+  .dcs-ft-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dcs-ft-cta-actions {
+    width: 100%;
+  }
+  .dcs-ft-btn {
+    flex: 1 1 200px;
+  }
+  .dcs-ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+  .dcs-ft-col a {
+    font-size: 14px;
+  }
+  .dcs-ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .dcs-ft-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcs-ft-btn,
+  .dcs-ft-social a,
+  .dcs-ft-col a {
+    transition: none;
+  }
+}
+
+/* Home portfolio cards with photos */
+.hm a.work {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm .work-media.has-photo {
+  background: #120f33;
+  overflow: hidden;
+}
+
+.hm .work-media.has-photo img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hm a.work:hover .work-media.has-photo img {
+  transform: scale(1.06);
+}
+
+.hm .work-media.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 15, 51, 0) 55%, rgba(18, 15, 51, 0.45));
+  pointer-events: none;
+}
+
+.hm .work-media.has-photo .badge {
+  z-index: 1;
+}
+
+.hm a.work .work-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hm a.work .ok {
+  margin-top: auto;
+  color: var(--blue, #3a3fb8);
+}
+
+.hm a.work:hover .ok svg {
+  transform: translateX(3px);
+}
+
+.hm a.work .ok svg {
+  transition: transform 0.25s ease;
 }

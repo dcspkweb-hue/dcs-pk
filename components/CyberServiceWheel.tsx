@@ -1,13 +1,17 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, Sparkles, ChevronRight } from 'lucide-react';
-import { services as defaultServices, Service } from '@/lib/services';
+import Image from 'next/image';
+import { ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { services as defaultServices, Service, SERVICE_IMAGES } from '@/lib/services';
 
 interface CyberServiceWheelProps {
   services?: any[];
 }
+
+// Same sizes string for the sharp poster and its blurred backdrop so both share one download
+const IMAGE_SIZES = '(max-width: 960px) 92vw, 560px';
 
 export default function CyberServiceWheel({ services: propServices }: CyberServiceWheelProps) {
   const services: Service[] = useMemo(() => {
@@ -45,12 +49,66 @@ export default function CyberServiceWheel({ services: propServices }: CyberServi
   }, [propServices]);
 
   const [activeIdx, setActiveIdx] = useState(0);
+  // Auto-advance through services until the visitor picks one themselves
+  const [autoplay, setAutoplay] = useState(true);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
   const activeSvc = services[activeIdx] || services[0];
   const ActiveIcon = activeSvc.icon;
+  const activeImage = SERVICE_IMAGES[activeSvc.slug];
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAutoplay(false);
+    }
+  }, []);
+
+  // Only run the autoplay timer while the section is on screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // On the mobile pill bar, keep the active pill in view without scrolling the page
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    const tab = list.children[activeIdx] as HTMLElement | undefined;
+    if (!tab) return;
+    list.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
+  }, [activeIdx]);
+
+  const goNext = useCallback(() => {
+    setActiveIdx((i) => (i + 1) % services.length);
+  }, [services.length]);
+
+  const selectTab = (idx: number) => {
+    setAutoplay(false);
+    setActiveIdx(idx);
+  };
+
+  const sectionClass = [
+    'section dcs-services-showcase',
+    autoplay ? 'is-autoplay' : '',
+    inView ? 'is-inview' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <section className="section dcs-services-showcase" id="services-wheel" aria-label="Our Services">
-      <div className="dcs-svc-glow" aria-hidden="true" />
+    <section ref={sectionRef} className={sectionClass} id="services-wheel" aria-label="Our Services">
+      <div className="dcs-svc-aurora" aria-hidden="true" />
 
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Section Header */}
@@ -73,7 +131,7 @@ export default function CyberServiceWheel({ services: propServices }: CyberServi
         {/* Interactive Split Showcase: Selector List + Live Spotlight */}
         <div className="dcs-svc-grid">
           {/* Left: Interactive Capability Selector */}
-          <div className="dcs-svc-list" role="tablist" aria-label="Service capabilities">
+          <div className="dcs-svc-list" role="tablist" aria-label="Service capabilities" ref={listRef}>
             {services.map((svc, idx) => {
               const IconComp = svc.icon;
               const isActive = idx === activeIdx;
@@ -83,8 +141,7 @@ export default function CyberServiceWheel({ services: propServices }: CyberServi
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveIdx(idx)}
-                  onMouseEnter={() => setActiveIdx(idx)}
+                  onClick={() => selectTab(idx)}
                   className={`dcs-svc-tab ${isActive ? 'is-active' : ''}`}
                 >
                   <span className="dcs-svc-tab-ic">
@@ -95,6 +152,14 @@ export default function CyberServiceWheel({ services: propServices }: CyberServi
                     <small>{svc.points[0]}</small>
                   </span>
                   <ChevronRight size={16} className="dcs-svc-tab-arrow" />
+                  {isActive && autoplay && (
+                    <span
+                      key={activeIdx}
+                      className="dcs-svc-tab-progress"
+                      aria-hidden="true"
+                      onAnimationEnd={goNext}
+                    />
+                  )}
                 </button>
               );
             })}
@@ -103,50 +168,82 @@ export default function CyberServiceWheel({ services: propServices }: CyberServi
           {/* Right: Active Capability Spotlight Card */}
           <div className="dcs-svc-spotlight" role="tabpanel" aria-label={activeSvc.title}>
             <div className="dcs-svc-card">
-              <div className="dcs-svc-card-top">
-                <span className="dcs-svc-live-badge">
-                  <span className="dcs-svc-live-dot" />
-                  <span>
-                    {String(activeIdx + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')} · ACTIVE CAPABILITY
+              <span className="dcs-svc-particles" aria-hidden="true" />
+
+              {activeImage && (
+                <div className="dcs-svc-media" key={`media-${activeIdx}`}>
+                  <Image
+                    src={activeImage}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes={IMAGE_SIZES}
+                    className="dcs-svc-media-backdrop"
+                  />
+                  <div className="dcs-svc-media-frame">
+                    <Image
+                      src={activeImage}
+                      alt={`${activeSvc.title} by Dream Cyber Security`}
+                      fill
+                      sizes={IMAGE_SIZES}
+                      className="dcs-svc-media-img"
+                    />
+                  </div>
+                  <span className="dcs-svc-live-badge">
+                    <span className="dcs-svc-live-dot" />
+                    <span>
+                      {String(activeIdx + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                    </span>
                   </span>
-                </span>
-                <div className="dcs-svc-card-icon">
-                  <ActiveIcon size={28} strokeWidth={1.8} />
+                  <div className="dcs-svc-card-icon">
+                    <ActiveIcon size={24} strokeWidth={1.8} />
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <h3 className="dcs-svc-card-heading">{activeSvc.title}</h3>
-              <p className="dcs-svc-card-desc">{activeSvc.desc}</p>
+              <div className="dcs-svc-body" key={`body-${activeIdx}`}>
+                {!activeImage && (
+                  <div className="dcs-svc-card-top">
+                    <span className="dcs-svc-live-badge">
+                      <span className="dcs-svc-live-dot" />
+                      <span>
+                        {String(activeIdx + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                      </span>
+                    </span>
+                    <div className="dcs-svc-card-icon">
+                      <ActiveIcon size={24} strokeWidth={1.8} />
+                    </div>
+                  </div>
+                )}
 
-              <div className="dcs-svc-deliverables">
-                <span className="dcs-svc-deliv-label">
-                  <Sparkles size={13} /> Key Deliverables
-                </span>
-                <ul className="dcs-svc-points">
+                <h3 className="dcs-svc-card-heading">{activeSvc.title}</h3>
+                <p className="dcs-svc-card-desc">{activeSvc.desc}</p>
+
+                <ul className="dcs-svc-points" aria-label="Key deliverables">
                   {activeSvc.points.map((pt) => (
                     <li key={pt}>
-                      <CheckCircle2 size={15} className="dcs-svc-check" />
+                      <CheckCircle2 size={14} className="dcs-svc-check" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div className="dcs-svc-actions">
-                <Link
-                  href={`/services/${activeSvc.slug}`}
-                  className="dcs-svc-btn-primary"
-                  title={`Explore ${activeSvc.title}`}
-                >
-                  <span>Explore Capability</span>
-                  <ArrowUpRight size={17} />
-                </Link>
-                <Link
-                  href={`/contact?inquiry_type=service_inquiry&target=${encodeURIComponent(activeSvc.title)}`}
-                  className="dcs-svc-btn-secondary"
-                >
-                  <span>Request Consultation</span>
-                </Link>
+                <div className="dcs-svc-actions">
+                  <Link
+                    href={`/services/${activeSvc.slug}`}
+                    className="dcs-svc-btn-primary"
+                    title={`Explore ${activeSvc.title}`}
+                  >
+                    <span>Explore Capability</span>
+                    <ArrowUpRight size={17} />
+                  </Link>
+                  <Link
+                    href={`/contact?inquiry_type=service_inquiry&target=${encodeURIComponent(activeSvc.title)}`}
+                    className="dcs-svc-btn-secondary"
+                  >
+                    <span>Request Consultation</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

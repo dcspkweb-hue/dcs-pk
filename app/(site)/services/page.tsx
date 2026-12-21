@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import ServicesPageClient from '@/components/ServicesPageClient';
 import { getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     settings.services_meta_title ||
     'Enterprise Technology Services | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.services_meta_description ||
       'Cybersecurity, bespoke software engineering, AI workflow automations, and enterprise digital solutions engineered to international standards.',

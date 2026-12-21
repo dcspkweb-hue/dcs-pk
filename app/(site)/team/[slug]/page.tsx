@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTeam, getTeamMemberBySlug, getSettings, toPlain } from '@/lib/data';
 import TeamMemberDetailClient, { TeamMemberData } from '@/components/TeamMemberDetailClient';
-import { getCanonicalUrl } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { getCanonicalUrl, seoTitle, seoDescription, personSchema, breadcrumbSchema } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -18,13 +19,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const member = await getTeamMemberBySlug(params.slug);
-  if (!member) return { title: 'Team Member Not Found | Dream Cyber Security' };
+  if (!member) return { title: { absolute: 'Team Member Not Found | Dream Cyber Security' } };
+  const title = seoTitle(`${String(member.name).trim()}, ${String(member.designation).trim()}`);
+  const description = seoDescription(
+    member.bio || `${member.name} is ${member.designation} at Dream Cyber Security, Gulberg II, Lahore.`
+  );
   return {
-    title: `${member.name} — ${member.designation} | Dream Cyber Security Pakistan`,
-    description: member.bio,
+    title: { absolute: title },
+    description,
     openGraph: {
-      title: `${member.name} | Dream Cyber Security Pakistan`,
-      description: member.bio,
+      type: 'profile',
+      title,
+      description,
       images: member.photo ? [{ url: member.photo }] : [],
     },
     alternates: {
@@ -42,11 +48,30 @@ export default async function TeamMemberPage({ params }: Props) {
 
   if (!member) notFound();
 
+  const memberSlug = member.slug || params.slug;
+
   return (
+    <>
+    <JsonLd
+      data={[
+        personSchema({
+          name: String(member.name).trim(),
+          slug: memberSlug,
+          jobTitle: member.designation,
+          description: member.bio,
+          image: member.photo,
+        }),
+        breadcrumbSchema([
+          { name: 'Team', path: '/team' },
+          { name: String(member.name).trim(), path: `/team/${memberSlug}` },
+        ]),
+      ]}
+    />
     <TeamMemberDetailClient
       member={toPlain(member) as TeamMemberData}
       allTeam={toPlain(allTeam) as TeamMemberData[]}
       whatsappNumber={settings.whatsapp_number}
     />
+    </>
   );
 }

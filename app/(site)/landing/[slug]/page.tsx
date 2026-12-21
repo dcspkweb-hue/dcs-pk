@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLandingPageBySlug } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle, seoDescription } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -12,10 +12,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props) {
   const page = await getLandingPageBySlug(params.slug);
-  if (!page) return { title: 'Landing Page Not Found' };
+  if (!page) return { title: { absolute: 'Page Not Found | Dream Cyber Security' } };
   return {
-    title: page.meta_title || `${page.title} | Dream Cyber Security`,
-    description: page.meta_description || page.subheadline,
+    title: { absolute: seoTitle(page.meta_title || page.title) },
+    description: seoDescription(page.meta_description || page.subheadline || ''),
     alternates: {
       canonical: getCanonicalUrl(`/landing/${params.slug}`),
     },

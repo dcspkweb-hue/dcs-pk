@@ -306,7 +306,7 @@ export function HomeLowerSections({
       duration: '10 Weeks',
       summary: 'LLM workflows, AI agents and n8n automations for real businesses.',
       slug: 'ai-automation-chatbot-development',
-      href: '/courses/ai-automation-chatbot-development',
+      href: '/courses/ai-automation',
     },
     {
       title: 'Enterprise Web Dev',
@@ -315,7 +315,7 @@ export function HomeLowerSections({
       duration: '14 Weeks',
       summary: 'Full-stack React, Next.js and APIs with secure coding built in.',
       slug: 'web-design-development',
-      href: '/courses/web-design-development',
+      href: '/courses/web-development',
     },
     {
       title: 'Video Editing & Design',
@@ -339,89 +339,39 @@ export function HomeLowerSections({
 
   const displayCourses = courses && courses.length >= 4 ? courses.slice(0, 4) : fallbackCourses;
 
-  // Fallback portfolio matching the 4 in template
+  // Solution showcases (pages under /portfolio/<slug>, content in content/projects)
   const fallbackWorks = [
     {
-      badge: 'Web Development',
-      client: 'GovTech Security Initiative',
-      title: 'National Cyber Defense Portal',
-      description:
-        'Secure, high-traffic web portal with hardened authentication, role-based access control and real-time security alerts.',
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" />
-        </svg>
-      ),
+      badge: "Web Development",
+      label: "Solution showcase · Lahore",
+      title: "Business Website That Ranks on Google",
+      description: "A fast, secure, SEO-ready company website that loads quickly on mobile and turns visitors into calls and WhatsApp enquiries.",
+      image: "/images/services/web-design-development.webp",
+      href: "/portfolio/business-website-development-lahore",
     },
     {
-      badge: 'Video Editing',
-      client: 'FinSecure Bank Ltd',
-      title: 'Corporate Threat Explainer 3D Reel',
-      description:
-        '3D motion-graphics showreel explaining modern ransomware attack methods and prevention.',
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="2" y="6" width="14" height="12" rx="2" />
-          <path d="m16 10 6-3v10l-6-3" />
-        </svg>
-      ),
+      badge: "Video Editing",
+      label: "Solution showcase · Pakistan",
+      title: "YouTube Videos & Reels with Urdu Captions",
+      description: "YouTube videos, Reels, TikToks and ads with motion graphics, clean audio and Urdu and English captions.",
+      image: "/images/services/video-editing-motion-graphics.webp",
+      href: "/portfolio/youtube-reels-video-editing-urdu-captions",
     },
     {
-      badge: 'Graphic Design',
-      client: 'Apex Cyber Defense',
-      title: 'Zero-Trust Identity Brand Kit',
-      description:
-        'Corporate identity package: vector logo, typography, stationery and security badges.',
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="13.5" cy="6.5" r="1" />
-          <circle cx="17.5" cy="10.5" r="1" />
-          <circle cx="8.5" cy="7.5" r="1" />
-          <circle cx="6.5" cy="12.5" r="1" />
-          <path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11 10 9.5 0 0 0 12 2z" />
-        </svg>
-      ),
+      badge: "Graphic Design",
+      label: "Solution showcase · Lahore",
+      title: "Brand Identity Kit: Logo, Colours & Templates",
+      description: "Logo concepts, colour palette, fonts, brand guidelines, stationery and social templates, with full source files.",
+      image: "/images/services/graphic-design-branding.webp",
+      href: "/portfolio/brand-identity-logo-design-lahore",
     },
     {
-      badge: 'AI Automation',
-      client: 'Global Telecom Provider',
-      title: 'Autonomous Lead & SOC Intake Bot',
-      description:
-        'Multi-channel AI agent that triages leads, onboards customers and logs incidents 24/7.',
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <rect x="4" y="8" width="16" height="12" rx="3" />
-          <path d="M12 8V4M9 13v1M15 13v1M2 14h2M20 14h2" />
-        </svg>
-      ),
+      badge: "AI Automation",
+      label: "Solution showcase · Pakistan",
+      title: "WhatsApp AI Chatbot in Urdu & English",
+      description: "A WhatsApp AI assistant that answers customers 24/7, qualifies leads, books appointments and hands over to your team.",
+      image: "/images/services/ai-automation-chatbot-development.webp",
+      href: "/portfolio/whatsapp-ai-chatbot-urdu-english-pakistan",
     },
   ];
 
@@ -585,7 +535,7 @@ export function HomeLowerSections({
                 Sample work, <span className="mark">built securely</span>
               </h2>
               {/* <p className="lead">The same services, delivered for real enterprise clients.</p> */}
-              <p className="lead">Selected sample projects from our cyber security, web, video and AI work.</p>
+              <p className="lead">Typical projects we deliver for Pakistani businesses, with scope, timelines and pricing.</p>
             </div>
             <Link className="btn btn-navy" href="/portfolio">
               View Our Portfolio{' '}
@@ -595,31 +545,30 @@ export function HomeLowerSections({
             </Link>
           </div>
           <div className="works">
-            {fallbackWorks.map((work, idx) => (
-              <article key={idx} className="work rv">
-                <div className="work-media">
-                  <span className="glyph">{work.icon}</span>
+            {fallbackWorks.map((work) => (
+              <Link key={work.href} href={work.href} className="work rv">
+                <div className="work-media has-photo">
+                  <Image
+                    src={work.image}
+                    alt={work.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                    loading="lazy"
+                  />
                   <span className="badge">{work.badge}</span>
                 </div>
                 <div className="work-body">
-                  <small>{work.client}</small>
+                  <small>{work.label}</small>
                   <h3>{work.title}</h3>
                   <p>{work.description}</p>
                   <span className="ok">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m5 12 5 5 9-10" />
-                    </svg>{' '}
-                    Verified client engagement
+                    View scope &amp; pricing
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
                   </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

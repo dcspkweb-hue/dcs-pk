@@ -2,13 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getTeam, getSettings } from '@/lib/data';
 import TeamPageClient from '@/components/TeamPageClient';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const title = settings.team_meta_title || 'Leadership & Specialist Team | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.team_meta_description ||
       'Meet the cybersecurity architects, software engineers, AI automation practitioners, and creatives behind Dream Cyber Security Pakistan.',

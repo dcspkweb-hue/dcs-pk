@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { Check, Clock, Calendar, Award, ArrowUpRight, Play, Sparkles, Shield, User, ChevronRight } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
+import { faqSchema, type FaqItem } from '@/lib/seo';
 
 export interface CourseData {
   slug: string;
@@ -53,6 +55,10 @@ export interface CourseData {
 
 interface CourseDetailPageClientProps {
   course: CourseData;
+  /** Extra Pakistan-intent FAQs (fee, schedule, location) built on the server from the course record */
+  extraFaqs?: FaqItem[];
+  /** The agency service this course feeds into (internal link) */
+  relatedService?: { title: string; href: string };
   whatsappNumber?: string;
 }
 
@@ -1059,6 +1065,8 @@ const NORMALIZED_KEYS: Record<string, string> = {
 
 export default function CourseDetailPageClient({
   course: initialCourse,
+  extraFaqs = [],
+  relatedService,
   whatsappNumber = '923165478855',
 }: CourseDetailPageClientProps) {
   const normKey = NORMALIZED_KEYS[initialCourse.slug] || initialCourse.slug;
@@ -1133,8 +1141,8 @@ export default function CourseDetailPageClient({
     'Internship consideration for top graduates',
   ];
 
-  // FAQs
-  const faqs = initialCourse.faqs || richDefaults.faqs || [
+  // FAQs: course-specific ones first, then fee/schedule/location answers built from the course record
+  const baseFaqs = initialCourse.faqs || richDefaults.faqs || [
     {
       question: 'Do I need prior experience to enroll?',
       answer: 'Our programs start with structured foundations before moving to advanced practical applications. Check with our counselors for track prerequisites.',
@@ -1148,6 +1156,13 @@ export default function CourseDetailPageClient({
       answer: 'Click "Submit Admission Inquiry" or message our desk on WhatsApp. Our admissions coordinator will provide upcoming batch dates and registration instructions.',
     },
   ];
+  const faqs = [
+    ...baseFaqs,
+    ...extraFaqs.filter(
+      (extra) => !baseFaqs.some((b) => b.question.toLowerCase() === extra.question.toLowerCase())
+    ),
+  ];
+  const faqLd = faqSchema(faqs);
 
   // Canvases
   const particlesRef = useRef<HTMLCanvasElement>(null);
@@ -1472,6 +1487,7 @@ export default function CourseDetailPageClient({
 
   return (
     <div className="dcs-course-root">
+      <JsonLd data={faqLd} />
       {/* ===================================================================
           1. GOLDEN HERO SHELL
           =================================================================== */}
@@ -1836,6 +1852,14 @@ export default function CourseDetailPageClient({
             </h2>
           </div>
           <div className="related">
+            {relatedService && (
+              <Link href={relatedService.href} className="rel">
+                <i>💼</i>
+                <b>Hire our team</b>
+                <span>{relatedService.title}</span>
+                <em>View service →</em>
+              </Link>
+            )}
             {relatedPrograms.map(([key, item]) => (
               <Link key={key} href={`/courses/${key}`} className="rel">
                 <i>{key === 'web-development' ? '</>' : key === 'video-editing-graphic-design' ? '🎬' : '🎓'}</i>

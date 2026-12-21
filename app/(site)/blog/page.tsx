@@ -2,13 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getPosts, getSettings } from '@/lib/data';
 import BlogPageClient from '@/components/BlogPageClient';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const title = settings.blog_meta_title || 'Cyber Advisories, Threat Intelligence & News | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.blog_meta_description ||
       'Stay informed with technical threat advisories, vulnerability breakdowns, defense engineering playbooks, and corporate news from DCS researchers.',

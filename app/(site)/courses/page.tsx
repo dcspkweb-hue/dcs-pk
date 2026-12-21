@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import CoursesPageClient from '@/components/CoursesPageClient';
 import { getCourses, getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     settings.courses_meta_title ||
     'DCS Academy — Professional IT & AI Courses | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.courses_meta_description ||
       'Practical, industry-led courses in AI automation, web engineering, design and computer fundamentals — taught by working professionals from Dream Cyber Security Pakistan.',

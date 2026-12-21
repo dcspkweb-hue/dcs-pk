@@ -136,3 +136,18 @@ export const services: Service[] = [
     points: ["AWS / Vercel / GCP", "CI/CD pipelines", "Monitoring & scaling"],
   },
 ];
+
+// Service artwork, keyed by service slug (files live in public/images/services)
+export const SERVICE_IMAGES: Record<string, string> = {
+  "web-design-development": "/images/services/web-design-development.webp",
+  "ecommerce-development": "/images/services/ecommerce-development.webp",
+  "video-editing-motion-graphics": "/images/services/video-editing-motion-graphics.webp",
+  "graphic-design-branding": "/images/services/graphic-design-branding.webp",
+  "ai-automation-chatbot-development": "/images/services/ai-automation-chatbot-development.webp",
+  "cybersecurity-services": "/images/services/cybersecurity-services.webp",
+  "software-application-development": "/images/services/software-application-development.webp",
+  "cloud-devops-solutions": "/images/services/cloud-devops-solutions.webp",
+  "digital-marketing-seo": "/images/services/digital-marketing-seo.webp",
+  "social-media-management": "/images/services/social-media-management.webp",
+  "domain-hosting-it-support": "/images/services/domain-hosting-it-support.webp",
+};

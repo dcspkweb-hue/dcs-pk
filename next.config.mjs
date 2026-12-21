@@ -7,6 +7,10 @@ const nextConfig = {
   experimental: {
     serverComponentsExternalPackages: ['mongoose'],
     optimizePackageImports: ['lucide-react', 'react-icons'],
+    // Project showcases are Markdown files read at runtime (ISR): ship them with the server bundle
+    outputFileTracingIncludes: {
+      '/**/*': ['./content/projects/**/*'],
+    },
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -59,47 +63,48 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    // Old and short URLs -> one canonical URL each (308). Keep in sync with SERVICE_ALIASES / COURSE_ALIASES in lib/data.ts.
+    const serviceAliases = {
+      cybersecurity: 'cybersecurity-services',
+      'cyber-security': 'cybersecurity-services',
+      'web-development': 'web-design-development',
+      'software-development': 'software-application-development',
+      software: 'software-application-development',
+      'cloud-devops': 'cloud-devops-solutions',
+      'devops-solutions': 'cloud-devops-solutions',
+      'cloud-hosting': 'domain-hosting-it-support',
+      'it-support': 'domain-hosting-it-support',
+      'ai-automation': 'ai-automation-chatbot-development',
+      ecommerce: 'ecommerce-development',
+      'video-motion': 'video-editing-motion-graphics',
+      'graphic-design': 'graphic-design-branding',
+      'digital-marketing': 'digital-marketing-seo',
+      'social-media': 'social-media-management',
+    };
+    const courseAliases = {
+      'ai-automation-agents': 'ai-automation',
+      'video-editing': 'video-editing-graphic-design',
+      'video-design': 'video-editing-graphic-design',
+      'graphic-design': 'graphic-designing-with-ai',
+      'graphic-design-ai': 'graphic-designing-with-ai',
+      'graphic-designing': 'graphic-designing-with-ai',
+      'web-dev': 'web-development',
+      web: 'web-development',
+      'enterprise-web-dev': 'web-development',
+      'computer-basics-office': 'computer-basics',
+    };
     return [
-      {
-        source: '/services/cloud-devops',
-        destination: '/services/cloud-devops-solutions',
+      ...Object.entries(serviceAliases).map(([from, to]) => ({
+        source: `/services/${from}`,
+        destination: `/services/${to}`,
         permanent: true,
-      },
-      {
-        source: '/services/it-support',
-        destination: '/services/domain-hosting-it-support',
+      })),
+      ...Object.entries(courseAliases).map(([from, to]) => ({
+        source: `/courses/${from}`,
+        destination: `/courses/${to}`,
         permanent: true,
-      },
-      {
-        source: '/courses/ai-automation-agents',
-        destination: '/courses/ai-automation',
-        permanent: true,
-      },
-      {
-        source: '/courses/video-editing',
-        destination: '/courses/video-editing-graphic-design',
-        permanent: true,
-      },
-      {
-        source: '/courses/graphic-design',
-        destination: '/courses/video-editing-graphic-design',
-        permanent: true,
-      },
-      {
-        source: '/courses/web-dev',
-        destination: '/courses/web-development',
-        permanent: true,
-      },
-      {
-        source: '/academy',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/courses/computer-basics-office',
-        destination: '/courses/computer-basics',
-        permanent: true,
-      },
+      })),
+      { source: '/academy', destination: '/courses', permanent: true },
     ];
   },
 };

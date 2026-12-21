@@ -1,8 +1,21 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { notFound, permanentRedirect } from 'next/navigation';
 import ServiceDetailPageClient from '@/components/ServiceDetailPageClient';
-import { getServiceBySlug, getServices, getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { getServiceBySlug, getServices, getSettings, getCourses, getPosts } from '@/lib/data';
+import {
+  getCanonicalUrl,
+  seoTitle,
+  seoDescription,
+  serviceSchema,
+  breadcrumbSchema,
+  faqSchema,
+  absoluteUrl,
+} from '@/lib/seo';
+import { SERVICE_IMAGES } from '@/lib/services';
+import { splitDescription, SERVICE_LINKS, type RelatedLink } from '@/lib/seo-content';
+import { getProjectsForService } from '@/lib/projects';
 
 export const revalidate = 60;
 
@@ -12,60 +25,113 @@ interface Props {
 
 export async function generateStaticParams() {
   const services = await getServices();
-  const dbSlugs = services.map((s) => ({ slug: s.slug }));
-  const aliasSlugs = [
-    'cybersecurity',
-    'web-development',
-    'software-development',
-    'cloud-devops',
-    'ai-automation',
-    'ecommerce',
-    'video-motion',
-    'graphic-design',
-    'digital-marketing',
-    'social-media',
-  ].map((slug) => ({ slug }));
-  return [...dbSlugs, ...aliasSlugs];
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getServiceBySlug(params.slug);
-  if (!service) return { title: 'Service Not Found | Dream Cyber Security' };
+  if (!service) return { title: { absolute: 'Service Not Found | Dream Cyber Security' } };
+
+  const title = seoTitle(service.title);
+  const description = seoDescription(service.summary || service.description);
+  const url = getCanonicalUrl(`/services/${service.slug}`);
+  const image = SERVICE_IMAGES[service.slug];
+
   return {
-    title: `${service.title} | Dream Cyber Security Pakistan`,
-    description: service.summary,
-    alternates: {
-      canonical: getCanonicalUrl(`/services/${params.slug}`),
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      url,
+      title,
+      description,
+      locale: 'en_PK',
+      images: image ? [{ url: absoluteUrl(image), width: 1254, height: 1254, alt: service.title }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: image ? [absoluteUrl(image)] : undefined,
     },
   };
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
-  const [service, settings] = await Promise.all([
+  const [service, settings, courses, posts, allServices] = await Promise.all([
     getServiceBySlug(params.slug),
     getSettings(),
+    getCourses(),
+    getPosts(),
+    getServices(),
   ]);
 
   if (!service) {
     notFound();
   }
 
+  // Old/alias URLs (e.g. /services/cybersecurity) send a 308 to the one canonical URL
+  if (service.slug && service.slug !== params.slug) {
+    permanentRedirect(`/services/${service.slug}`);
+  }
+
   const whatsappNum = settings.whatsapp_number || '923165478855';
   const whatsappMsg = `Hello Dream Cyber Security Pakistan, I would like to inquire about ${service.title}.`;
 
+  // Internal links for this topic cluster: academy course, guides and related services
+  const links = SERVICE_LINKS[service.slug];
+  const related: RelatedLink[] = [];
+  getProjectsForService(service.slug).forEach((p) =>
+    related.push({ kind: 'project', title: p.title, href: `/portfolio/${p.slug}` })
+  );
+  if (links?.course) {
+    const course = (courses as any[]).find((c) => c.slug === links.course);
+    if (course) related.push({ kind: 'course', title: course.title, href: `/courses/${course.slug}` });
+  }
+  (links?.posts || []).forEach((slug) => {
+    const post = (posts as any[]).find((p) => p.slug === slug);
+    if (post) related.push({ kind: 'post', title: post.title, href: `/blog/${post.slug}` });
+  });
+  (links?.services || []).forEach((slug) => {
+    const svc = (allServices as any[]).find((s) => s.slug === slug);
+    if (svc) related.push({ kind: 'service', title: svc.title, href: `/services/${svc.slug}` });
+  });
+
+  const { faqs } = splitDescription(service.description);
+
   return (
-    <ServiceDetailPageClient
-      service={{
-        title: service.title,
-        slug: service.slug,
-        summary: service.summary,
-        description: service.description,
-        features: service.features,
-        benefits: service.benefits,
-        icon: service.icon,
-      }}
-      whatsappNumber={whatsappNum}
-      whatsappMessage={whatsappMsg}
-    />
+    <>
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: service.title,
+            slug: service.slug,
+            description: service.summary || service.description,
+            serviceType: links?.serviceType,
+            image: SERVICE_IMAGES[service.slug],
+          }),
+          breadcrumbSchema([
+            { name: 'Services', path: '/services' },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+          faqSchema(faqs),
+        ]}
+      />
+      <ServiceDetailPageClient
+        service={{
+          title: service.title,
+          slug: service.slug,
+          summary: service.summary,
+          description: service.description,
+          features: service.features,
+          benefits: service.benefits,
+          icon: service.icon,
+        }}
+        related={related}
+        whatsappNumber={whatsappNum}
+        whatsappMessage={whatsappMsg}
+      />
+    </>
   );
 }

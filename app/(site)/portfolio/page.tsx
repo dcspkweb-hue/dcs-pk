@@ -1,8 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import PortfolioPageClient from '@/components/PortfolioPageClient';
+import ProjectShowcaseGrid from '@/components/ProjectShowcaseGrid';
+import JsonLd from '@/components/JsonLd';
+import { getProjects } from '@/lib/projects';
 import { getPortfolio, getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle, breadcrumbSchema } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -10,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     settings.portfolio_meta_title ||
     'Client Projects & Technical Case Studies | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.portfolio_meta_description ||
       'Enterprise case studies delivered across cybersecurity audits, high-concurrency web portals, 3D motion explainers and autonomous AI agents.',
@@ -31,10 +34,27 @@ export default async function PortfolioPage() {
     getSettings(),
   ]);
 
+  const projects = getProjects();
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Solution showcases by Dream Cyber Security',
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: getCanonicalUrl(`/portfolio/${p.slug}`),
+      name: p.title,
+    })),
+  };
+
   return (
+    <>
+    <JsonLd data={[itemList, breadcrumbSchema([{ name: 'Portfolio', path: '/portfolio' }])]} />
     <PortfolioPageClient
       initialItems={JSON.parse(JSON.stringify(items))}
       whatsappNumber={settings.whatsapp_number || '923165478855'}
     />
+    <ProjectShowcaseGrid projects={projects} />
+    </>
   );
 }

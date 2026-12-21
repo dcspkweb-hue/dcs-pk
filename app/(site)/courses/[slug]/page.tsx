@@ -1,8 +1,20 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
-import { getCourseBySlug, getCourses, getSettings } from '@/lib/data';
+import type { Metadata } from 'next';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { getCourseBySlug, getCourses, getSettings, getServiceBySlug } from '@/lib/data';
 import CourseDetailPageClient, { CourseData } from '@/components/CourseDetailPageClient';
-import { getCanonicalUrl } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import {
+  getCanonicalUrl,
+  seoTitle,
+  seoDescription,
+  courseSchema,
+  breadcrumbSchema,
+  BUSINESS,
+  absoluteUrl,
+} from '@/lib/seo';
+import { SERVICE_IMAGES } from '@/lib/services';
+import { courseSeoFaqs, courseShortName, readCourseFacts, COURSE_SERVICE } from '@/lib/seo-content';
 
 export const revalidate = 60;
 
@@ -27,28 +39,41 @@ const KNOWN_ACADEMY_SLUGS: Record<string, string> = {
 
 export async function generateStaticParams() {
   const courses = await getCourses();
-  const dbSlugs = courses.map((c) => ({ slug: c.slug }));
-  const knownSlugs = Object.keys(KNOWN_ACADEMY_SLUGS).map((slug) => ({ slug }));
-  return [...dbSlugs, ...knownSlugs];
+  return courses.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourseBySlug(params.slug);
   const fallbackTitle = KNOWN_ACADEMY_SLUGS[params.slug];
   const title = course?.title || fallbackTitle;
 
   if (!title) {
-    return { title: 'Course Not Found | Dream Cyber Security' };
+    return { title: { absolute: 'Course Not Found | Dream Cyber Security' } };
   }
 
+  const pageTitle = seoTitle(title, 'DCS Academy');
+  const description = seoDescription(
+    course?.overview ||
+      `Practical ${title} training in Lahore with live projects, onsite and online classes at DCS Skill Academy, Pakistan.`
+  );
+  const url = getCanonicalUrl(`/courses/${course?.slug || params.slug}`);
+  // Courses have no artwork of their own: share the poster of the matching service
+  const serviceImage = SERVICE_IMAGES[COURSE_SERVICE[course?.slug || params.slug] || ''];
+  const ogImage = serviceImage ? absoluteUrl(serviceImage) : undefined;
+
   return {
-    title: `${title} - Academy Training | Dream Cyber Security Pakistan`,
-    description:
-      course?.overview ||
-      `Professional certification and live project curriculum for ${title} at Dream Cyber Security Skill Academy Pakistan.`,
-    alternates: {
-      canonical: getCanonicalUrl(`/courses/${params.slug}`),
+    title: { absolute: pageTitle },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      url,
+      title: pageTitle,
+      description,
+      locale: 'en_PK',
+      images: ogImage ? [{ url: ogImage, width: 1254, height: 1254, alt: title }] : undefined,
     },
+    twitter: { card: 'summary_large_image', title: pageTitle, description, images: ogImage ? [ogImage] : undefined },
   };
 }
 
@@ -60,6 +85,11 @@ export default async function CourseDetailPage({ params }: Props) {
 
   if (!course) {
     notFound();
+  }
+
+  // Alias URLs (e.g. /courses/web-dev) send a 308 to the one canonical course URL
+  if (course.slug && course.slug !== params.slug) {
+    permanentRedirect(`/courses/${course.slug}`);
   }
 
   const effectiveTitle = course.title || KNOWN_ACADEMY_SLUGS[params.slug] || 'Academy Course';
@@ -96,10 +126,44 @@ export default async function CourseDetailPage({ params }: Props) {
       : undefined,
   };
 
+  const linkedServiceSlug = COURSE_SERVICE[course.slug || params.slug];
+  const linkedService = linkedServiceSlug ? await getServiceBySlug(linkedServiceSlug) : null;
+  const shortName = courseShortName(effectiveTitle);
+  const facts = readCourseFacts(course?.overview);
+  const seoFaqs = courseSeoFaqs({
+    shortName,
+    duration: course?.duration,
+    overview: course?.overview,
+    address: settings.company_address || `${BUSINESS.streetAddress}, Lahore ${BUSINESS.postalCode}, Pakistan`,
+    phone: '+92 316 5478855',
+  });
+
   return (
-    <CourseDetailPageClient
-      course={courseData}
-      whatsappNumber={whatsappNum}
-    />
+    <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: effectiveTitle,
+            slug: course.slug || params.slug,
+            description: [course?.overview, course?.target_audience].filter(Boolean).join(' '),
+            duration: course?.duration,
+            priceFromPkr: facts.feeFromPkr,
+            instructor: course?.instructor_name,
+          }),
+          breadcrumbSchema([
+            { name: 'Courses', path: '/courses' },
+            { name: effectiveTitle, path: `/courses/${course.slug || params.slug}` },
+          ]),
+        ]}
+      />
+      <CourseDetailPageClient
+        course={courseData}
+        extraFaqs={seoFaqs}
+        relatedService={
+          linkedService ? { title: linkedService.title, href: `/services/${linkedService.slug}` } : undefined
+        }
+        whatsappNumber={whatsappNum}
+      />
+    </>
   );
 }

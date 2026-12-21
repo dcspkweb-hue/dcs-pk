@@ -2,14 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import AboutPageClient from '@/components/AboutPageClient';
 import { getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const siteName = settings.site_name || 'Dream Cyber Security Pakistan';
   const title = settings.about_meta_title || `About Us | ${siteName}`;
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.about_meta_description ||
       'Founded to deliver international-standard cyber defense, zero-trust architectures and software engineering to enterprises across Pakistan and the region.',

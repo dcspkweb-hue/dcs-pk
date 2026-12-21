@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   const title = settings.privacy_meta_title || 'Privacy Policy | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description: settings.privacy_meta_description || 'Privacy policy, data protection, and confidentiality commitments of Dream Cyber Security Pakistan.',
     keywords: settings.privacy_meta_keywords || 'privacy policy, terms, data protection',
     alternates: {

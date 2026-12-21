@@ -8,6 +8,12 @@ export default function WebsiteScrollAnimations() {
   const cleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
+    // Card slide-in and section stacking stay on the homepage only.
+    // Inner pages keep their layout and show content immediately.
+    if (pathname !== '/') {
+      return;
+    }
+
     // Check reduced motion preference
     const prefersReducedMotion =
       typeof window !== 'undefined' &&

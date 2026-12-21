@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import ContactPageClient from '@/components/ContactPageClient';
 import { getSettings } from '@/lib/data';
-import { getCanonicalUrl } from '@/lib/seo';
+import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     settings.contact_meta_title ||
     'Contact Us & Security Consultation | Dream Cyber Security Pakistan';
   return {
-    title: { absolute: title },
+    title: { absolute: seoTitle(title) },
     description:
       settings.contact_meta_description ||
       'Speak directly with our security architects. Request a confidential vulnerability assessment, enterprise software proposal, or academy consultation.',

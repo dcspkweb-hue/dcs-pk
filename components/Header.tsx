@@ -528,8 +528,8 @@ export default function Header({
                   <div className="dcs-col-title">Cyber Defense &amp; Engineering</div>
                   <Link
                     className="dcs-item"
-                    href="/services/cybersecurity"
-                    style={itemStyle('/services/cybersecurity')}
+                    href="/services/cybersecurity-services"
+                    style={itemStyle('/services/cybersecurity-services')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -547,8 +547,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/web-development"
-                    style={itemStyle('/services/web-development')}
+                    href="/services/web-design-development"
+                    style={itemStyle('/services/web-design-development')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -566,8 +566,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/software-development"
-                    style={itemStyle('/services/software-development')}
+                    href="/services/software-application-development"
+                    style={itemStyle('/services/software-application-development')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -586,8 +586,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/cloud-devops"
-                    style={itemStyle('/services/cloud-devops')}
+                    href="/services/cloud-devops-solutions"
+                    style={itemStyle('/services/cloud-devops-solutions')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -609,8 +609,8 @@ export default function Header({
                   <div className="dcs-col-title">Automation &amp; Creative</div>
                   <Link
                     className="dcs-item"
-                    href="/services/ai-automation"
-                    style={itemStyle('/services/ai-automation')}
+                    href="/services/ai-automation-chatbot-development"
+                    style={itemStyle('/services/ai-automation-chatbot-development')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -629,8 +629,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/ecommerce"
-                    style={itemStyle('/services/ecommerce')}
+                    href="/services/ecommerce-development"
+                    style={itemStyle('/services/ecommerce-development')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -650,8 +650,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/video-motion"
-                    style={itemStyle('/services/video-motion')}
+                    href="/services/video-editing-motion-graphics"
+                    style={itemStyle('/services/video-editing-motion-graphics')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -670,8 +670,8 @@ export default function Header({
 
                   <Link
                     className="dcs-item"
-                    href="/services/graphic-design"
-                    style={itemStyle('/services/graphic-design')}
+                    href="/services/graphic-design-branding"
+                    style={itemStyle('/services/graphic-design-branding')}
                   >
                     <span className="dcs-ic">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1068,9 +1068,9 @@ export default function Header({
             <div className="sub">
               <Link
                 className="dcs-item"
-                href="/services/cybersecurity"
+                href="/services/cybersecurity-services"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/cybersecurity')}
+                style={itemStyle('/services/cybersecurity-services')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1088,9 +1088,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/web-development"
+                href="/services/web-design-development"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/web-development')}
+                style={itemStyle('/services/web-design-development')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1108,9 +1108,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/software-development"
+                href="/services/software-application-development"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/software-development')}
+                style={itemStyle('/services/software-application-development')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1129,9 +1129,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/cloud-devops"
+                href="/services/cloud-devops-solutions"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/cloud-devops')}
+                style={itemStyle('/services/cloud-devops-solutions')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1149,9 +1149,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/ai-automation"
+                href="/services/ai-automation-chatbot-development"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/ai-automation')}
+                style={itemStyle('/services/ai-automation-chatbot-development')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1170,9 +1170,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/ecommerce"
+                href="/services/ecommerce-development"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/ecommerce')}
+                style={itemStyle('/services/ecommerce-development')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1192,9 +1192,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/video-motion"
+                href="/services/video-editing-motion-graphics"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/video-motion')}
+                style={itemStyle('/services/video-editing-motion-graphics')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -1213,9 +1213,9 @@ export default function Header({
 
               <Link
                 className="dcs-item"
-                href="/services/graphic-design"
+                href="/services/graphic-design-branding"
                 onClick={() => setMobileOpen(false)}
-                style={itemStyle('/services/graphic-design')}
+                style={itemStyle('/services/graphic-design-branding')}
               >
                 <span className="dcs-ic">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">

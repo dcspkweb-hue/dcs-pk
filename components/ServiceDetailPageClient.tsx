@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { Check, Clock, ArrowLeft, ArrowUpRight, ShieldCheck, Activity } from 'lucide-react';
+import { SERVICE_IMAGES } from '@/lib/services';
+import { splitDescription, type RelatedLink } from '@/lib/seo-content';
 
 interface ServiceData {
   title: string;
@@ -17,12 +20,21 @@ interface ServiceData {
 
 interface ServiceDetailPageClientProps {
   service: ServiceData;
+  related?: RelatedLink[];
   whatsappNumber?: string;
   whatsappMessage?: string;
 }
 
+const RELATED_LABEL: Record<RelatedLink['kind'], string> = {
+  course: 'Academy course',
+  post: 'Guide',
+  service: 'Related service',
+  project: 'Solution showcase',
+};
+
 export default function ServiceDetailPageClient({
   service,
+  related = [],
   whatsappNumber = '923165478855',
   whatsappMessage = 'Hello Dream Cyber Security Pakistan, I require information on your services.',
 }: ServiceDetailPageClientProps) {
@@ -445,6 +457,11 @@ export default function ServiceDetailPageClient({
     };
   }, []);
 
+  const heroImage = SERVICE_IMAGES[service.slug];
+  // "Web Development Company in Lahore | Websites & Web Apps" -> "Web Development Company in Lahore"
+  const shortTitle = service.title.split(/\s[|:]\s?/)[0].trim();
+  const descSections = splitDescription(service.description || '');
+
   return (
     <div className="dcs-services-root-deck">
       {/* ========================================================
@@ -527,6 +544,18 @@ export default function ServiceDetailPageClient({
               </div>
             </div>
 
+            {heroImage ? (
+              <div className="visual service-detail-visual has-photo reveal in">
+                <Image
+                  src={heroImage}
+                  alt={`${service.title} by Dream Cyber Security`}
+                  fill
+                  priority
+                  sizes="(max-width: 600px) 310px, (max-width: 992px) 440px, 480px"
+                  className="service-detail-photo"
+                />
+              </div>
+            ) : (
             <div className="visual service-detail-visual reveal in" ref={visualCardRef}>
               <canvas ref={netCanvasRef} id="net" aria-hidden="true" />
               <div className="shield-wrap" ref={shieldWrapRef}>
@@ -585,6 +614,7 @@ export default function ServiceDetailPageClient({
                 24/7 Operations
               </div>
             </div>
+            )}
           </div>
         </div>
       </section>
@@ -617,12 +647,26 @@ export default function ServiceDetailPageClient({
             <div className="service-detail-main">
               <span className="eyebrow">Technical Scope</span>
               <h2 className="service-detail-scope-title">
-                {service.title} <span className="u">Architecture</span>
+                {shortTitle}: <span className="u">how we work</span>
               </h2>
 
-              <p className="service-detail-scope-desc">
-                {service.description || service.summary}
-              </p>
+              {/* Long description split into an intro and question-led sections (each question is an H3) */}
+              {(descSections.intro.length > 0 ? descSections.intro : [service.summary || '']).map((para, idx) => (
+                <p key={`intro-${idx}`} className="service-detail-scope-desc">
+                  {para}
+                </p>
+              ))}
+
+              {descSections.faqs.length > 0 && (
+                <div className="service-detail-qa">
+                  {descSections.faqs.map((qa, idx) => (
+                    <div key={idx} className="service-detail-qa-item">
+                      <h3>{qa.question}</h3>
+                      <p>{qa.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Capabilities Card */}
               <div className="svc service-detail-capabilities-card">
@@ -842,6 +886,33 @@ export default function ServiceDetailPageClient({
           </div>
         </div>
       </section>
+
+      {/* ========================================================
+          RELATED: academy course, guides and sibling services (internal links)
+          ======================================================== */}
+      {related.length > 0 && (
+        <section className="section dcs-stacked-section" id="service-related" aria-labelledby="service-related-title">
+          <div className="block">
+            <div className="service-related-head">
+              <span className="eyebrow">Keep exploring</span>
+              <h2 id="service-related-title">
+                Related services, courses <span className="u">&amp; guides</span>
+              </h2>
+            </div>
+            <ul className="service-related-grid">
+              {related.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={`service-related-card is-${item.kind}`}>
+                    <span className="service-related-kind">{RELATED_LABEL[item.kind]}</span>
+                    <span className="service-related-title">{item.title}</span>
+                    <ArrowUpRight size={18} className="service-related-arrow" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ========================================================
           SECTION 5: TECH MARQUEE & WARM-GOLD CTA BAND (From services.html)
