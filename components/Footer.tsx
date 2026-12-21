@@ -121,6 +121,7 @@ export default function Footer({
         <div className="container dcs-ft-inner">
           {/* CTA band */}
           <div className="dcs-ft-cta">
+            <span className="dcs-ft-cta-particles" aria-hidden="true" />
             <div className="dcs-ft-cta-copy">
               <span className="dcs-ft-eyebrow">
                 <ShieldCheck size={14} /> Gulberg II, Lahore · Serving all of Pakistan
@@ -133,10 +134,10 @@ export default function Footer({
               </p>
             </div>
             <div className="dcs-ft-cta-actions">
-              <Link href="/contact" className="dcs-ft-btn dcs-ft-btn-gold">
+              <Link href="/contact" className="dcs-ft-btn dcs-ft-btn-navy">
                 Get a free consultation <ArrowRight size={16} />
               </Link>
-              <a href={waLink} target="_blank" rel="noopener noreferrer" className="dcs-ft-btn dcs-ft-btn-ghost">
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="dcs-ft-btn dcs-ft-btn-outline">
                 <FaWhatsapp size={17} /> WhatsApp us
               </a>
             </div>

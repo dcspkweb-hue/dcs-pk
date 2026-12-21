@@ -20467,7 +20467,7 @@ body.mobile-menu-open {
 }
 
 /* =====================================================================
-   SITE FOOTER (sleek navy + gold)
+   SITE FOOTER (navy + gold)
    ===================================================================== */
 .sr-only {
   position: absolute;
@@ -20486,13 +20486,19 @@ footer.site-footer.dcs-ft {
   overflow: hidden;
   margin-top: 0;
   padding: clamp(3rem, 6vw, 4.5rem) 0 calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-body);
   color: #c9c6e6;
   background:
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px) 0 0 / 24px 24px,
-    radial-gradient(circle at 0% 100%, rgba(58, 63, 184, 0.25), transparent 45%),
-    linear-gradient(180deg, #16133d 0%, #0d0b26 100%) !important;
+    radial-gradient(rgba(249, 172, 67, 0.07) 1px, transparent 1.3px) 0 0 / 26px 26px,
+    radial-gradient(ellipse at 100% 0%, rgba(249, 172, 67, 0.18), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(58, 63, 184, 0.3), transparent 50%),
+    linear-gradient(180deg, #1a1648 0%, #0d0b26 100%) !important;
   background-color: #0d0b26 !important;
   border-top: 0;
+}
+
+.dcs-ft * {
+  font-family: inherit;
 }
 
 .dcs-ft::before {
@@ -20501,78 +20507,105 @@ footer.site-footer.dcs-ft {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #f9ac43 30%, #ffd27a 50%, #f9ac43 70%, transparent);
-  opacity: 0.85;
+  height: 4px;
+  background: linear-gradient(90deg, #f09a2a, #ffd27a 50%, #f09a2a);
+  box-shadow: 0 0 24px rgba(249, 172, 67, 0.55);
 }
 
 .dcs-ft-glow {
   position: absolute;
-  inset: auto;
   pointer-events: none;
-  width: 620px;
-  height: 620px;
-  right: -180px;
-  top: -260px;
+  width: 560px;
+  height: 560px;
+  left: 50%;
+  bottom: -380px;
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(249, 172, 67, 0.16), transparent 62%);
+  background: radial-gradient(circle, rgba(249, 172, 67, 0.16), transparent 65%);
 }
-
 
 .dcs-ft-inner {
   position: relative;
   z-index: 1;
 }
 
-/* CTA band */
+/* CTA band: gold card with white particles */
 .dcs-ft-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2.5rem;
-  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.25rem, 3vw, 2.5rem);
-  border-radius: 24px;
+  padding: clamp(1.5rem, 3.2vw, 2.4rem) clamp(1.25rem, 3.4vw, 2.75rem);
+  border-radius: 26px;
   background:
-    linear-gradient(135deg, rgba(249, 172, 67, 0.14), rgba(58, 63, 184, 0.14)),
-    rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(249, 172, 67, 0.3);
-  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(6px);
+    radial-gradient(circle at 12% 20%, rgba(255, 244, 214, 0.9), transparent 45%),
+    linear-gradient(120deg, #ffd27a 0%, #f9ac43 55%, #f09a2a 100%);
+  box-shadow: 0 34px 70px -34px rgba(249, 172, 67, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dcs-ft-cta-particles {
+  position: absolute;
+  inset: -180px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.4px, transparent 1.8px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1px, transparent 1.4px) 23px 17px / 38px 38px,
+    radial-gradient(circle, rgba(28, 25, 73, 0.16) 1.2px, transparent 1.5px) 11px 29px / 30px 30px;
+  animation: dcsCardParticles 14s linear infinite, dcsCardTwinkle 3s ease-in-out infinite alternate;
+}
+
+.dcs-ft-cta::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 30px solid rgba(255, 255, 255, 0.18);
 }
 
 .dcs-ft-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffd27a;
+  background: #1c1949;
 }
 
 .dcs-ft-cta-title {
-  margin: 10px 0 6px;
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  margin: 12px 0 6px;
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.4rem, 2.6vw, 2.05rem);
   font-weight: 800;
   line-height: 1.2;
-  color: #ffffff;
+  color: #1c1949;
 }
 
 .dcs-ft-cta-title em {
   font-style: normal;
-  background: linear-gradient(90deg, #ffd27a, #f9ac43);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(28, 25, 73, 0.35);
 }
 
 .dcs-ft-cta-sub {
   margin: 0;
   max-width: 560px;
   font-size: 15px;
+  font-weight: 600;
   line-height: 1.6;
-  color: #b9b5dc;
+  color: #2f2a78;
 }
 
 .dcs-ft-cta-actions {
@@ -20587,48 +20620,47 @@ footer.site-footer.dcs-ft {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 22px;
+  padding: 14px 24px;
   border-radius: 99px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .dcs-ft-btn:hover {
   transform: translateY(-2px);
 }
 
-.dcs-ft-btn-gold {
-  color: #1c1949;
-  background: linear-gradient(135deg, #ffd27a, #f9ac43);
-  box-shadow: 0 12px 28px -10px rgba(249, 172, 67, 0.7);
+.dcs-ft-btn-navy {
+  color: #ffd27a;
+  background: linear-gradient(135deg, #2f2a78, #1c1949);
+  box-shadow: 0 14px 30px -12px rgba(28, 25, 73, 0.8);
 }
 
-.dcs-ft-btn-gold:hover {
-  color: #1c1949;
-  box-shadow: 0 16px 34px -10px rgba(249, 172, 67, 0.9);
-}
-
-.dcs-ft-btn-ghost {
+.dcs-ft-btn-navy:hover {
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 36px -12px rgba(28, 25, 73, 0.95);
 }
 
-.dcs-ft-btn-ghost:hover {
+.dcs-ft-btn-outline {
+  color: #1c1949;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid #1c1949;
+}
+
+.dcs-ft-btn-outline:hover {
   color: #ffffff;
-  border-color: #25d366;
-  background: rgba(37, 211, 102, 0.12);
+  background: #1c1949;
 }
 
 /* Main grid */
 .dcs-ft-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1.1fr 1fr 0.8fr 1.2fr;
+  grid-template-columns: 1.5fr 1.1fr 1.15fr 0.75fr 1.25fr;
   gap: 2.5rem 2rem;
-  padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 2.75rem);
+  padding: clamp(2.75rem, 5vw, 3.75rem) 0 clamp(2rem, 4vw, 2.75rem);
 }
 
 .dcs-ft-logo {
@@ -20639,35 +20671,40 @@ footer.site-footer.dcs-ft {
 }
 
 .dcs-ft-logo img {
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
   object-fit: contain;
-  border-radius: 12px;
+  border-radius: 50%;
+  background: #1c1949;
+  border: 2px solid #f9ac43;
+  box-shadow: 0 0 0 4px rgba(249, 172, 67, 0.15), 0 10px 24px -8px rgba(249, 172, 67, 0.6);
 }
 
 .dcs-ft-logo strong {
   display: block;
+  font-family: var(--font-display) !important;
   font-size: 17px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: #ffffff;
 }
 
 .dcs-ft-logo small {
   display: inline-block;
-  margin-top: 3px;
-  padding: 1px 8px;
+  margin-top: 4px;
+  padding: 2px 9px;
   border-radius: 99px;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #1c1949;
-  background: #f9ac43;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
 }
 
 .dcs-ft-desc {
-  margin: 16px 0 18px;
+  margin: 18px 0 20px;
   max-width: 340px;
   font-size: 14.5px;
   line-height: 1.7;
@@ -20676,29 +20713,33 @@ footer.site-footer.dcs-ft {
 
 .dcs-ft-contact {
   list-style: none;
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dcs-ft-contact li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 11px;
   font-size: 14px;
   line-height: 1.5;
-  color: #d9d6f2;
+  color: #e4e1f7;
 }
 
 .dcs-ft-contact svg {
   flex-shrink: 0;
-  margin-top: 2px;
-  color: #f9ac43;
+  box-sizing: content-box;
+  padding: 6px;
+  margin-top: -3px;
+  border-radius: 9px;
+  color: #1c1949;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
 }
 
 .dcs-ft-contact a {
-  color: #d9d6f2;
+  color: #e4e1f7;
   text-decoration: none;
   word-break: break-word;
   transition: color 0.2s ease;
@@ -20716,31 +20757,31 @@ footer.site-footer.dcs-ft {
 .dcs-ft-social a {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffd27a;
+  background: rgba(249, 172, 67, 0.08);
+  border: 1.5px solid rgba(249, 172, 67, 0.45);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dcs-ft-social a:hover {
   transform: translateY(-3px);
   color: #1c1949;
-  background: #f9ac43;
-  border-color: #f9ac43;
+  background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  box-shadow: 0 10px 22px -8px rgba(249, 172, 67, 0.8);
 }
 
 .dcs-ft-heading {
   position: relative;
-  margin: 4px 0 18px;
-  padding-bottom: 10px;
+  margin: 6px 0 20px;
+  padding-bottom: 12px;
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #ffd27a;
 }
 
 .dcs-ft-heading::after {
@@ -20748,10 +20789,10 @@ footer.site-footer.dcs-ft {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: #f9ac43;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f9ac43, rgba(249, 172, 67, 0));
 }
 
 .dcs-ft-col ul {
@@ -20759,7 +20800,7 @@ footer.site-footer.dcs-ft {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 11px;
 }
 
 .dcs-ft-col a {
@@ -20768,20 +20809,49 @@ footer.site-footer.dcs-ft {
   align-items: center;
   gap: 4px;
   font-size: 14.5px;
-  line-height: 1.4;
-  color: #b9b5dc;
+  line-height: 1.45;
+  color: #c9c6e6;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, padding-left 0.25s ease;
 }
 
-.dcs-ft-col a:hover {
-  color: #ffffff;
-  transform: translateX(3px);
+.dcs-ft-col ul a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #f9ac43;
+  transition: width 0.25s ease;
+}
+
+.dcs-ft-col ul a:hover {
+  color: #ffd27a;
+  padding-left: 16px;
+}
+
+.dcs-ft-col ul a:hover::before {
+  width: 10px;
 }
 
 .dcs-ft-col a.dcs-ft-more {
   color: #ffd27a;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.dcs-ft-news {
+  align-self: start;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(249, 172, 67, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dcs-ft-news .dcs-ft-heading {
+  margin-top: 0;
 }
 
 .dcs-ft-news-sub {
@@ -20797,20 +20867,20 @@ footer.site-footer.dcs-ft {
   gap: 6px;
   padding: 5px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(13, 11, 38, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.12);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dcs-ft-form:focus-within {
   border-color: #f9ac43;
-  box-shadow: 0 0 0 3px rgba(249, 172, 67, 0.18);
+  box-shadow: 0 0 0 3px rgba(249, 172, 67, 0.2);
 }
 
 .dcs-ft-form input {
   flex: 1;
   min-width: 0;
-  padding: 10px 10px;
+  padding: 10px;
   border: 0;
   outline: none;
   background: transparent;
@@ -20833,6 +20903,7 @@ footer.site-footer.dcs-ft {
   cursor: pointer;
   color: #1c1949;
   background: linear-gradient(135deg, #ffd27a, #f9ac43);
+  box-shadow: 0 8px 18px -8px rgba(249, 172, 67, 0.8);
   transition: transform 0.2s ease;
 }
 
@@ -20869,15 +20940,25 @@ footer.site-footer.dcs-ft {
 
 /* Bottom bar */
 .dcs-ft-bottom {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.5rem;
   font-size: 13.5px;
   color: #8e8ab8;
+}
+
+.dcs-ft-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(249, 172, 67, 0), rgba(249, 172, 67, 0.55) 50%, rgba(249, 172, 67, 0));
 }
 
 .dcs-ft-bottom p {
@@ -20888,10 +20969,11 @@ footer.site-footer.dcs-ft {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
+  padding-right: 64px;
 }
 
 .dcs-ft-legal a {
-  color: #b9b5dc;
+  color: #c9c6e6;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -20909,7 +20991,7 @@ footer.site-footer.dcs-ft {
   }
   .dcs-ft-news {
     grid-column: 1 / -1;
-    max-width: 460px;
+    max-width: 480px;
   }
 }
 
@@ -20938,15 +21020,37 @@ footer.site-footer.dcs-ft {
     flex-direction: column;
     align-items: flex-start;
   }
+  .dcs-ft-legal {
+    padding-right: 0;
+  }
 }
 
-@media (max-width: 420px) {
-  .dcs-ft-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .dcs-ft-brand {
+    order: 1;
+  }
+  .dcs-ft-col[aria-label="Services"] {
+    order: 2;
+  }
+  .dcs-ft-col[aria-label="Company"] {
+    order: 3;
+  }
+  .dcs-ft-col[aria-label="DCS Academy courses"] {
+    order: 4;
+    grid-column: 1 / -1;
+  }
+  .dcs-ft-news {
+    order: 5;
+  }
+  .dcs-ft-cta-title {
+    font-size: 1.35rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dcs-ft-cta-particles {
+    animation: none;
+  }
   .dcs-ft-btn,
   .dcs-ft-social a,
   .dcs-ft-col a {
