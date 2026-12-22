@@ -6,8 +6,7 @@ import { FaWhatsapp } from 'react-icons/fa6';
 import { getSettings, getServices, getCourses, getPortfolio, getPosts } from '@/lib/data';
 import { getCanonicalUrl } from '@/lib/seo';
 import HeroGlobeExperience from '@/components/HeroGlobeExperience';
-import LazyCyberServiceWheel from '@/components/LazyCyberServiceWheel';
-import { HomeWhoWeAre, HomeLowerSections } from '@/components/HomeSections';
+import HomeV2 from '@/components/home/HomeV2';
 
 export const revalidate = 60; // ISR cache
 
@@ -42,7 +41,7 @@ async function getData() {
     services: allServices.slice(0, 12),
     courses: allCourses.slice(0, 4),
     portfolio: allPortfolio.slice(0, 4),
-    posts: allPosts.slice(0, 2),
+    posts: allPosts.slice(0, 3),
   };
 }
 
@@ -153,6 +152,7 @@ export default async function HomePage() {
     category: String(p.category || ''),
     excerpt: String(p.excerpt || ''),
     meta_description: String(p.meta_description || ''),
+    image: String(p.featured_image || ''),
   }));
 
   return (
@@ -255,24 +255,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Main Page Subsections (Smoothly revealed when intro transitions) */}
-      <div className="site-subsections">
-        {/* 2. Who We Are Showcase */}
-        <HomeWhoWeAre settings={homeSettings} />
-
-        {/* 3. Comprehensive Technology Services - Cyber Service Wheel Interactive Experience */}
-        <div id="services">
-          <LazyCyberServiceWheel services={wheelServices} />
-        </div>
-
-        {/* 4 to 9: How We Deliver, Delivered Work, Academy, Why Us, Insights & FAQ, CTA */}
-        <HomeLowerSections
-          settings={homeSettings}
-          courses={homeCourses}
-          portfolio={[]}
-          posts={homePosts}
-        />
-      </div>
+      {/* Home sections below the hero (redesign v2) */}
+      <HomeV2
+        services={wheelServices}
+        courses={homeCourses}
+        posts={homePosts}
+        whatsappNumber={homeSettings.whatsapp_number}
+      />
     </>
   );
 }

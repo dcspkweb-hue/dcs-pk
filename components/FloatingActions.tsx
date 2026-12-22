@@ -93,8 +93,7 @@ export default function FloatingActions({
           aria-label="Chat on WhatsApp"
           title="Chat with Dream Cyber Security on WhatsApp"
         >
-          <FaWhatsapp size={20} />
-          <span>WhatsApp Us</span>
+          <FaWhatsapp size={26} />
         </a>
 
         {/* Scroll Up Button - Positioned Below WhatsApp */}

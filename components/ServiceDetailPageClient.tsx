@@ -18,8 +18,17 @@ interface ServiceData {
   icon?: string;
 }
 
+interface ServiceLongContent {
+  h1: string;
+  html: string;
+  toc: Array<{ id: string; text: string }>;
+  faqs: Array<{ question: string; answer: string }>;
+}
+
 interface ServiceDetailPageClientProps {
   service: ServiceData;
+  /** Long-form page content from content/services/<slug>.md, when it exists */
+  content?: ServiceLongContent;
   related?: RelatedLink[];
   whatsappNumber?: string;
   whatsappMessage?: string;
@@ -34,6 +43,7 @@ const RELATED_LABEL: Record<RelatedLink['kind'], string> = {
 
 export default function ServiceDetailPageClient({
   service,
+  content,
   related = [],
   whatsappNumber = '923165478855',
   whatsappMessage = 'Hello Dream Cyber Security Pakistan, I require information on your services.',
@@ -50,7 +60,7 @@ export default function ServiceDetailPageClient({
   const [countThreats, setCountThreats] = useState('0%');
 
   // Typewriter effect for service hero title
-  const fullTitle = (service.title || 'Enterprise Capability').trim();
+  const fullTitle = (content?.h1 || service.title || 'Enterprise Capability').trim();
   const titleWords = fullTitle.split(/\s+/);
   const firstWord = titleWords[0] || 'Enterprise';
   const remainingWords = titleWords.slice(1).join(' ');
@@ -646,26 +656,64 @@ export default function ServiceDetailPageClient({
             {/* Left Column: Scope, Capabilities & Strategic Value */}
             <div className="service-detail-main">
               <span className="eyebrow">Technical Scope</span>
-              <h2 className="service-detail-scope-title">
-                {shortTitle}: <span className="u">how we work</span>
-              </h2>
+              {/* With long-form content the article supplies its own H2 sections */}
+              {!content && (
+                <h2 className="service-detail-scope-title">
+                  {shortTitle}: <span className="u">how we work</span>
+                </h2>
+              )}
 
-              {/* Long description split into an intro and question-led sections (each question is an H3) */}
-              {(descSections.intro.length > 0 ? descSections.intro : [service.summary || '']).map((para, idx) => (
-                <p key={`intro-${idx}`} className="service-detail-scope-desc">
-                  {para}
-                </p>
-              ))}
+              {content ? (
+                <>
+                  {/* Long-form content written for this service (content/services/<slug>.md) */}
+                  {content.toc.length > 2 && (
+                    <nav className="service-detail-toc" aria-label="On this page">
+                      <span>On this page</span>
+                      <ol>
+                        {content.toc.map((t) => (
+                          <li key={t.id}>
+                            <a href={`#${t.id}`}>{t.text}</a>
+                          </li>
+                        ))}
+                      </ol>
+                    </nav>
+                  )}
+                  <div className="dcs-project-prose service-detail-prose" dangerouslySetInnerHTML={{ __html: content.html }} />
 
-              {descSections.faqs.length > 0 && (
-                <div className="service-detail-qa">
-                  {descSections.faqs.map((qa, idx) => (
-                    <div key={idx} className="service-detail-qa-item">
-                      <h3>{qa.question}</h3>
-                      <p>{qa.answer}</p>
+                  {content.faqs.length > 0 && (
+                    <div className="service-detail-faq" id="frequently-asked-questions">
+                      <h2>Frequently asked questions</h2>
+                      <div className="service-detail-qa">
+                        {content.faqs.map((qa, idx) => (
+                          <div key={idx} className="service-detail-qa-item">
+                            <h3>{qa.question}</h3>
+                            <p>{qa.answer}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {/* Long description split into an intro and question-led sections (each question is an H3) */}
+                  {(descSections.intro.length > 0 ? descSections.intro : [service.summary || '']).map((para, idx) => (
+                    <p key={`intro-${idx}`} className="service-detail-scope-desc">
+                      {para}
+                    </p>
                   ))}
-                </div>
+
+                  {descSections.faqs.length > 0 && (
+                    <div className="service-detail-qa">
+                      {descSections.faqs.map((qa, idx) => (
+                        <div key={idx} className="service-detail-qa-item">
+                          <h3>{qa.question}</h3>
+                          <p>{qa.answer}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
 
               {/* Capabilities Card */}

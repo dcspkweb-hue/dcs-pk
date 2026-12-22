@@ -1,12 +1,18 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Cinzel, JetBrains_Mono, Manrope, Montserrat } from 'next/font/google';
+import { Antonio, Cinzel, JetBrains_Mono, Manrope, Montserrat } from 'next/font/google';
 import TopProgressBar from '@/components/TopProgressBar';
 import DeferredAnalytics from '@/components/DeferredAnalytics';
 import { getSettings } from '@/lib/data';
 import { SITE_URL, siteGraphSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+
+const antonio = Antonio({
+  subsets: ['latin'],
+  variable: '--font-cond-nf',
+  display: 'swap',
+});
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -126,7 +132,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en-PK"
-      className={`${cinzel.variable} ${jetbrainsMono.variable} ${manrope.variable} ${montserrat.variable}`}
+      className={`${antonio.variable} ${cinzel.variable} ${jetbrainsMono.variable} ${manrope.variable} ${montserrat.variable}`}
     >
       <head>
         {/* Favicons */}

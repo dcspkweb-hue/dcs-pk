@@ -16,6 +16,7 @@ import {
 import { SERVICE_IMAGES } from '@/lib/services';
 import { splitDescription, SERVICE_LINKS, type RelatedLink } from '@/lib/seo-content';
 import { getProjectsForService } from '@/lib/projects';
+import { getServiceContent } from '@/lib/service-content';
 
 export const revalidate = 60;
 
@@ -32,8 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getServiceBySlug(params.slug);
   if (!service) return { title: { absolute: 'Service Not Found | Dream Cyber Security' } };
 
-  const title = seoTitle(service.title);
-  const description = seoDescription(service.summary || service.description);
+  // Long-form Markdown content (content/services/<slug>.md) carries hand-written meta tags
+  const content = getServiceContent(service.slug);
+  const title = content?.metaTitle || seoTitle(service.title);
+  const description = content?.metaDescription || seoDescription(service.summary || service.description);
   const url = getCanonicalUrl(`/services/${service.slug}`);
   const image = SERVICE_IMAGES[service.slug];
 
@@ -98,16 +101,17 @@ export default async function ServiceDetailPage({ params }: Props) {
     if (svc) related.push({ kind: 'service', title: svc.title, href: `/services/${svc.slug}` });
   });
 
-  const { faqs } = splitDescription(service.description);
+  const content = getServiceContent(service.slug);
+  const faqs = content ? content.faqs : splitDescription(service.description).faqs;
 
   return (
     <>
       <JsonLd
         data={[
           serviceSchema({
-            name: service.title,
+            name: content?.h1 || service.title,
             slug: service.slug,
-            description: service.summary || service.description,
+            description: content?.metaDescription || service.summary || service.description,
             serviceType: links?.serviceType,
             image: SERVICE_IMAGES[service.slug],
           }),
@@ -128,6 +132,11 @@ export default async function ServiceDetailPage({ params }: Props) {
           benefits: service.benefits,
           icon: service.icon,
         }}
+        content={
+          content
+            ? { h1: content.h1, html: content.html, toc: content.toc, faqs: content.faqs }
+            : undefined
+        }
         related={related}
         whatsappNumber={whatsappNum}
         whatsappMessage={whatsappMsg}
