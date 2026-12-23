@@ -1,12 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ShieldCheck, Terminal } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa6';
 import { getSettings, getServices, getCourses, getPortfolio, getPosts } from '@/lib/data';
 import { getCanonicalUrl } from '@/lib/seo';
-import HeroGlobeExperience from '@/components/HeroGlobeExperience';
 import HomeV2 from '@/components/home/HomeV2';
+import HeroV2 from '@/components/home/HeroV2';
 
 export const revalidate = 60; // ISR cache
 
@@ -157,103 +154,22 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero Section with Full Banner Intro Transitioning to Interactive Right-Card Globe */}
-      <section className="hero-section hero-banner hero_banner">
-        {/* Full Hero Banner to Right Card Interactive 2D Globe Experience */}
-        <HeroGlobeExperience />
-
-        {/* Bottom to Top Black-to-Transparent Gradient Overlay */}
-        <div className="hero-banner-bottom-fade" aria-hidden="true" />
-
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-layout-grid">
-            {/* Left Column: Authoritative Brand Typography & CTAs */}
-            <div className="hero-content-col">
-              <span className="tag hero-tech-badge">
-                <span className="tech-pulse-dot" />
-                <span>{heroTag}</span>
-              </span>
-
-              <h1 className="hero-title">
-                {heroTitlePrefix} <br />
-                <span className="gold text-gradient-amber">{heroTitleHighlight}</span>
-              </h1>
-
-              <h2 className="hero-h2-subtitle">
-                Resilient Application Design &amp; Proactive Zero-Trust Architecture
-              </h2>
-
-              <p className="hero-desc">{heroDesc}</p>
-
-              <div className="hero-ctas">
-                <Link
-                  href="/contact"
-                  className="btn btn-primary hero-btn-cta"
-                  title="Get Security Consultation"
-                >
-                  <ShieldCheck size={18} className="hero-btn-icon" />
-                  <span className="btn-text-full">Get Security Consultation</span>
-                  <span className="btn-text-short">Consult</span>
-                </Link>
-
-                <Link
-                  href="/services"
-                  className="btn btn-ghost hero-btn-cta"
-                  title="Explore Capabilities"
-                >
-                  <Terminal size={18} className="hero-btn-icon" />
-                  <span className="btn-text-full">Explore Capabilities</span>
-                  <span className="btn-text-short">Explore</span>
-                </Link>
-
-                <a
-                  href={`https://wa.me/${settings.whatsapp_number || '923165478855'}?text=${encodeURIComponent(
-                    settings.whatsapp_message ||
-                      'Hello Dream Cyber Security Pakistan, I require assistance.'
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp hero-btn-cta"
-                  title="WhatsApp Hotline"
-                >
-                  <FaWhatsapp size={18} className="hero-btn-icon" />
-                  <span className="btn-text-full">WhatsApp Hotline</span>
-                  <span className="btn-text-short">WhatsApp</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Globe Target Card */}
-            <div className="hero-visual-col">
-              <div className="hero-visual" />
-            </div>
-          </div>
-
-          {/* STATS COUNTER BAR */}
-          <div className="stats-bar">
-            <div className="grid grid-4">
-              <div className="stat-item">
-                <div className="stat-number">{statProjects}</div>
-                <div className="stat-label">Enterprise Projects</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">{statClients}</div>
-                <div className="stat-label">Satisfied Clients</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">{statTeam}</div>
-                <div className="stat-label">Security &amp; Tech Experts</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">
-                  {statExperience.replace(/\s*years?/i, '').trim() || '8+'}
-                </div>
-                <div className="stat-label">Years Experience</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero: headline + auto-scrolling service photos (columns on desktop, rows on phones) */}
+      <HeroV2
+        tag={heroTag}
+        titlePrefix={heroTitlePrefix}
+        titleHighlight={heroTitleHighlight}
+        desc={heroDesc}
+        whatsappHref={`https://wa.me/${settings.whatsapp_number || '923165478855'}?text=${encodeURIComponent(
+          settings.whatsapp_message || 'Hello Dream Cyber Security Pakistan, I require assistance.'
+        )}`}
+        stats={[
+          { value: statProjects, label: 'Enterprise Projects' },
+          { value: statClients, label: 'Satisfied Clients' },
+          { value: statTeam, label: 'Security & Tech Experts' },
+          { value: statExperience.replace(/\s*years?/i, '').trim() || '8+', label: 'Years Experience' },
+        ]}
+      />
 
       {/* Home sections below the hero (redesign v2) */}
       <HomeV2

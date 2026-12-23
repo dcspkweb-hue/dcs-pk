@@ -668,7 +668,7 @@ export default function BlogPostClient({
                 flexShrink: 0,
               }}
             />
-            <div style={{ flex: 1, minWidth: '260px' }}>
+            <div style={{ flex: 1, minWidth: 'min(260px, 100%)' }}>
               <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--blue)', fontWeight: 700 }}>
                 Authored by Threat Analyst &amp; Technology Specialist
               </div>
