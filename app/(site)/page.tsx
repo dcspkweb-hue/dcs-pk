@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getSettings, getServices, getCourses, getPortfolio, getPosts } from '@/lib/data';
 import { getCanonicalUrl } from '@/lib/seo';
 import HomeV2 from '@/components/home/HomeV2';
-import HeroV2 from '@/components/home/HeroV2';
+import HeroEarth from '@/components/home/HeroEarth';
 
 export const revalidate = 60; // ISR cache
 
@@ -42,18 +42,28 @@ async function getData() {
   };
 }
 
+/** The hero shows one short line: whole sentences up to the limit, and always at least the first. */
+function shortIntro(text: string, limit = 130): string {
+  const sentences = text.trim().split(/(?<=[.!?])\s+/);
+  let out = sentences[0];
+  for (const s of sentences.slice(1)) {
+    if (out.length + 1 + s.length > limit) break;
+    out += ` ${s}`;
+  }
+  return out;
+}
+
 export default async function HomePage() {
   const { settings, services, courses, portfolio, posts } = await getData();
 
-  const heroTag = settings.hero_tag || 'Certified Enterprise Cyber Defense & Digital Engineering';
-  const heroTitlePrefix = settings.hero_title_prefix || 'Protecting & Empowering';
-  const heroTitleHighlight = settings.hero_title_highlight || 'Modern Businesses in Pakistan';
+  const heroTag = settings.hero_tag || 'Cyber security services in Lahore';
+  const heroTitlePrefix = settings.hero_title_prefix || 'We find your weak';
+  const heroTitleHighlight = settings.hero_title_highlight || 'spots before hackers do';
   const heroDesc =
     settings.hero_description ||
-    'We engineer international-grade cybersecurity architecture, bespoke software, AI workflow automations, and corporate digital services that safeguard your assets and accelerate operational efficiency.';
+    'Penetration testing, SOC monitoring and incident response for businesses across Pakistan.';
   const statProjects = settings.stat_projects || '250+';
   const statClients = settings.stat_clients || '180+';
-  const statTeam = settings.stat_team || '35+';
   const statExperience = settings.stat_experience || '8+ Years';
 
   // Fallback services if db empty
@@ -154,20 +164,20 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: headline + auto-scrolling service photos (columns on desktop, rows on phones) */}
-      <HeroV2
+      {/* Hero: night-side Earth with service signals around Lahore */}
+      <HeroEarth
         tag={heroTag}
         titlePrefix={heroTitlePrefix}
         titleHighlight={heroTitleHighlight}
-        desc={heroDesc}
+        desc={shortIntro(heroDesc)}
         whatsappHref={`https://wa.me/${settings.whatsapp_number || '923165478855'}?text=${encodeURIComponent(
           settings.whatsapp_message || 'Hello Dream Cyber Security Pakistan, I require assistance.'
         )}`}
         stats={[
-          { value: statProjects, label: 'Enterprise Projects' },
-          { value: statClients, label: 'Satisfied Clients' },
-          { value: statTeam, label: 'Security & Tech Experts' },
-          { value: statExperience.replace(/\s*years?/i, '').trim() || '8+', label: 'Years Experience' },
+          { value: statProjects, label: 'Projects delivered', short: 'Projects' },
+          { value: statClients, label: 'Clients served', short: 'Clients' },
+          { value: statExperience.replace(/\s*years?/i, '').trim() || '8+', label: 'Years of experience', short: 'Years' },
+          { value: '2–4h', label: 'Reply in business hours', short: 'Reply' },
         ]}
       />
 
