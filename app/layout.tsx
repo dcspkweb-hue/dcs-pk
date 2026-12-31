@@ -1,47 +1,20 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
-import { Antonio, Cinzel, JetBrains_Mono, Manrope, Montserrat } from 'next/font/google';
+import localFont from 'next/font/local';
 import TopProgressBar from '@/components/TopProgressBar';
 import DeferredAnalytics from '@/components/DeferredAnalytics';
 import { getSettings } from '@/lib/data';
 import { SITE_URL, siteGraphSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 
-const antonio = Antonio({
-  subsets: ['latin'],
-  variable: '--font-cond-nf',
-  display: 'swap',
-});
-
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-display-nf',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-tech-nf',
-  display: 'swap',
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-body-nf',
-  display: 'swap',
-});
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  style: ['normal'],
-  variable: '--font-montserrat-nf',
-  display: 'swap',
-});
+// Font files live in app/fonts, so a build never depends on Google Fonts being reachable.
+// Antonio is the site-wide font and the only one worth preloading; browsers fetch the others only where used.
+const antonio = localFont({ src: './fonts/antonio.woff2', weight: '100 700', variable: '--font-cond-nf', display: 'swap' });
+const cinzel = localFont({ src: './fonts/cinzel.woff2', weight: '600 800', variable: '--font-display-nf', display: 'swap', preload: false });
+const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono.woff2', weight: '400 700', variable: '--font-tech-nf', display: 'swap', preload: false });
+const manrope = localFont({ src: './fonts/manrope.woff2', weight: '300 800', variable: '--font-body-nf', display: 'swap', preload: false });
+const montserrat = localFont({ src: './fonts/montserrat.woff2', weight: '300 900', variable: '--font-montserrat-nf', display: 'swap', preload: false });
 
 export const viewport: Viewport = {
   themeColor: '#28245F',

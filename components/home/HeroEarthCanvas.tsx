@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 /** Night lights (R), relief (G) and sea (B) for lon -50..170, lat -30..90. Source: NASA Earth imagery. */
 const TEXTURE = '/images/hero/earth.webp';
+const START_AFTER_MS = 4000; // start moving by itself this long after load, or at the first interaction
 const PHASE_SECONDS = 10; // red signals come in, then gold ones go out
 
 type V3 = [number, number, number];
@@ -300,22 +301,26 @@ export default function HeroEarthCanvas() {
 
     /* ---------- run only while visible; step the resolution down on slow phones ---------- */
     let time = 0, last = 0, raf = 0, visible = true, slow = 0, frames = 0;
+    const phone = window.innerWidth <= 1080;
+    let started = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const step = (now: number) => {
       const real = now - last;
+      if (phone && real < 30) { raf = requestAnimationFrame(step); return; } // 30 fps is enough on phones
       const dt = Math.max(0, Math.min(0.05, real / 1000));
       last = now;
       time += dt;
       draw(time, dt);
       if (gl && ++frames > 30) {
         slow = slow * 0.95 + real * 0.05;
-        if (slow > 26 && maxDpr > 0.75) { maxDpr = Math.max(0.75, Math.min(maxDpr, dpr) - 0.25); slow = 0; frames = 0; measure(); }
+        if (slow > (phone ? 45 : 26) && maxDpr > 0.75) { maxDpr = Math.max(0.75, Math.min(maxDpr, dpr) - 0.25); slow = 0; frames = 0; measure(); }
       } else slow = 16;
       raf = requestAnimationFrame(step);
     };
     const sync = () => {
       cancelAnimationFrame(raf);
       raf = 0;
+      if (!started) return;
       if (reduced.matches) draw(time, 0);
       else if (visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(step); }
     };
@@ -323,23 +328,43 @@ export default function HeroEarthCanvas() {
 
     const resize = new ResizeObserver(() => { measure(); if (!raf) draw(time, 0); });
     const inView = new IntersectionObserver((e) => { visible = e[0].isIntersecting; sync(); });
-    measure();
-    for (let i = 0; i < 40; i++) draw(i * 0.07, 0.07);
     time = 2.8;
-    fxCanvas.style.opacity = '1';
-    cards.style.visibility = 'visible';
-    resize.observe(hero);
-    inView.observe(hero);
     reduced.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     glCanvas.addEventListener('webglcontextlost', onLost);
 
-    // The planet waits until the page has loaded and is idle, so it never competes with the text
+    // Nothing here competes with the first paint: one still frame when idle, motion and the planet later
+    const whenIdle = (fn: () => void) => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(fn, { timeout: 2500 });
+      else idle = (window as Window).setTimeout(fn, 200);
+    };
     let idle = 0;
+    let timer = 0;
+    const wake = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'] as const;
+    const begin = () => {
+      if (started || disposed) return;
+      started = true;
+      window.clearTimeout(timer);
+      wake.forEach((n) => window.removeEventListener(n, begin));
+      if (!shown) still();
+      sync();
+      setupPlanet().catch(() => { /* the still image stays */ });
+    };
+    let shown = false;
+    const still = () => {
+      if (shown || disposed) return;
+      shown = true;
+      measure();
+      draw(time, 0);
+      fxCanvas.style.opacity = '1';
+      cards.style.visibility = 'visible';
+      resize.observe(hero);
+      inView.observe(hero);
+    };
     const start = () => {
-      const go = () => { setupPlanet().catch(() => { /* the still image stays */ }); };
-      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(go, { timeout: 2500 });
-      else idle = (window as Window).setTimeout(go, 600);
+      whenIdle(still);
+      timer = window.setTimeout(begin, START_AFTER_MS);
+      wake.forEach((n) => window.addEventListener(n, begin, { passive: true, once: true }));
     };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
@@ -348,6 +373,8 @@ export default function HeroEarthCanvas() {
       disposed = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('load', start);
+      window.clearTimeout(timer);
+      wake.forEach((n) => window.removeEventListener(n, begin));
       if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle);
       else (window as Window).clearTimeout(idle);
       resize.disconnect();

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
 
 const VIDEO_ID = '9tqs-rplass';
-const POSTER = `https://i.ytimg.com/vi/${VIDEO_ID}/oar2.jpg`; // portrait 1080x1920 thumbnail
+const POSTER = '/images/intro-poster.webp'; // the video's own YouTube thumbnail, resized
 const BASE = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`;
 
 // Desktop: muted autoplay loop, no player chrome (cropped by CSS).
@@ -24,6 +24,8 @@ export default function IntroVideo({ src }: { src?: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [muted, setMuted] = useState(true);
   const [mode, setMode] = useState<'pending' | 'desktop' | 'mobile'>('pending');
+  const holder = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false); // YouTube is ~1.5 MB, so it waits until the video is almost in view
   const [tapped, setTapped] = useState(false);
 
   useEffect(() => {
@@ -32,6 +34,14 @@ export default function IntroVideo({ src }: { src?: string }) {
     pick();
     mq.addEventListener('change', pick);
     return () => mq.removeEventListener('change', pick);
+  }, []);
+
+  useEffect(() => {
+    const el = holder.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '200px' });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const toggleSound = () => {
@@ -75,7 +85,7 @@ export default function IntroVideo({ src }: { src?: string }) {
     );
   }
 
-  if (mode === 'desktop') {
+  if (mode === 'desktop' && near) {
     return (
       <div className="hx-video hx-video-portrait">
         <iframe
@@ -93,7 +103,7 @@ export default function IntroVideo({ src }: { src?: string }) {
   }
 
   return (
-    <div className="hx-video hx-video-portrait">
+    <div ref={holder} className="hx-video hx-video-portrait">
       {tapped ? (
         <iframe
           className="hx-video-full"

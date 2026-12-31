@@ -75,7 +75,7 @@ export default function ServicesRail({ services }: { services: RailService[] }) 
                   alt={s.title}
                   fill
                   sizes="(max-width: 640px) 78vw, (max-width: 1100px) 40vw, 320px"
-                  loading={i < 4 ? 'eager' : 'lazy'}
+                  loading="lazy"
                 />
               )}
               <span className="hx-rail-num">{String(i + 1).padStart(2, '0')}</span>
