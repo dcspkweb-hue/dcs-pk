@@ -2,20 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Eye, MessageSquareMore, PanelTop, Search } from 'lucide-react';
-
-/** The cards take turns; the last one (no Icon) closes the round with our logo and name. */
-const SERVICES = [
-  { title: 'Penetration testing', text: 'Weak spot found', Icon: Search },
-  { title: 'SOC monitoring', text: 'Attack blocked', Icon: Eye },
-  { title: 'AI automation', text: 'Customers answered 24/7', Icon: MessageSquareMore },
-  { title: 'Secure websites', text: 'Tested before launch', Icon: PanelTop },
-  { title: 'Dream Cyber Security', text: 'Lahore, Pakistan', Icon: null },
-];
 
 /** Night lights (R), relief (G) and sea (B) for lon -50..170, lat -30..90. Source: NASA Earth imagery. */
 const TEXTURE = '/images/hero/earth.webp';
-const SLOT_SECONDS = 5;
+const PHASE_SECONDS = 10; // red signals come in, then gold ones go out
 
 type V3 = [number, number, number];
 type P4 = [number, number, number, number]; // screen x, screen y, depth, distance from the globe's centre
@@ -223,13 +213,13 @@ export default function HeroEarthCanvas() {
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
       g.globalCompositeOperation = 'lighter';
-      const slot = Math.floor(t / SLOT_SECONDS) % SERVICES.length;
+      const out = Math.floor(t / PHASE_SECONDS) % 2 === 1;
       const lahore = project(LAHORE);
 
       next -= dt;
       if (next < 0) {
-        arcs.push({ path: PATHS[(turn++ * 5) % PATHS.length], t: 0, out: slot > 1 });
-        next = slot === 1 ? 0.5 : 0.85;
+        arcs.push({ path: PATHS[(turn++ * 5) % PATHS.length], t: 0, out });
+        next = out ? 0.85 : 0.6;
       }
       for (let i = arcs.length - 1; i >= 0; i--) {
         const f = arcs[i];
@@ -293,7 +283,7 @@ export default function HeroEarthCanvas() {
       ring(SHIELD * 0.55, 'rgba(255,196,112,.28)', 1);
       for (let k = 0; k < 2; k++) {
         const u = (t / 5 + k / 2) % 1;
-        ring(SHIELD + u * (slot === 0 ? 1.1 : 0.22), `rgba(255,196,112,${(1 - u) * (slot === 0 ? 0.6 : 0.4)})`, 1.2);
+        ring(SHIELD + u * 0.22, `rgba(255,196,112,${(1 - u) * 0.4})`, 1.2);
       }
       const beam = g.createLinearGradient(0, lahore[1], 0, beamTop);
       beam.addColorStop(0, 'rgba(255,214,150,1)');
@@ -306,7 +296,6 @@ export default function HeroEarthCanvas() {
       const half = cards.offsetWidth / 2;
       const x = Math.max(half + 8, Math.min(W - half - 8, lahore[0]));
       cards.style.transform = `translateX(${(x - half).toFixed(1)}px)`;
-      for (let i = 0; i < cards.children.length; i++) (cards.children[i] as HTMLElement).style.opacity = i === slot ? '1' : '0';
     };
 
     /* ---------- run only while visible; step the resolution down on slow phones ---------- */
@@ -374,17 +363,15 @@ export default function HeroEarthCanvas() {
       <canvas ref={glRef} className="eh-canvas" aria-hidden="true" />
       <canvas ref={fxRef} className="eh-canvas" aria-hidden="true" />
       <div ref={cardsRef} className="eh-cards" aria-hidden="true">
-        {SERVICES.map(({ title, text, Icon }, i) => (
-          <div key={title} className="eh-card" style={{ opacity: i === 0 ? 1 : 0 }}>
-            <span className={Icon ? 'eh-card-ic' : 'eh-card-ic eh-card-logo'}>
-              {Icon ? <Icon strokeWidth={2.4} /> : <Image src="/logo.png" alt="" width={42} height={42} />}
-            </span>
-            <span className="eh-card-tx">
-              <b>{title}</b>
-              <span>{text}</span>
-            </span>
-          </div>
-        ))}
+        <div className="eh-card">
+          <span className="eh-card-ic">
+            <Image src="/logo.png" alt="" width={42} height={42} />
+          </span>
+          <span className="eh-card-tx">
+            <b>Dream Cyber Security</b>
+            <span>Lahore, Pakistan</span>
+          </span>
+        </div>
       </div>
     </>
   );
