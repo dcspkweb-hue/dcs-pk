@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import ServicesPageClient from '@/components/ServicesPageClient';
-import { getSettings } from '@/lib/data';
+import ServicesPage from '@/components/pages/ServicesPage';
+import { displayPhone, waLink } from '@/components/pages/service-data';
+import { getServices, getSettings } from '@/lib/data';
 import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,16 +26,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 60;
 
-export default async function ServicesPage() {
-  const settings = await getSettings();
+export default async function ServicesRoute() {
+  const [settings, services] = await Promise.all([getSettings(), getServices()]);
+  const whatsappNumber = settings.whatsapp_number || '923165478855';
+  const whatsappMessage =
+    settings.whatsapp_message ||
+    'Hello Dream Cyber Security Pakistan, I would like to inquire about your technology services.';
 
   return (
-    <ServicesPageClient
-      whatsappNumber={settings.whatsapp_number || '923165478855'}
-      whatsappMessage={
-        settings.whatsapp_message ||
-        'Hello Dream Cyber Security Pakistan, I would like to inquire about your technology services.'
-      }
+    <ServicesPage
+      services={(services as any[]).map((s) => ({ slug: String(s.slug), title: String(s.title), summary: s.summary }))}
+      whatsappHref={waLink(whatsappNumber, whatsappMessage)}
+      phone={displayPhone(settings.company_phone, whatsappNumber)}
+      stats={{
+        projects: String(settings.stat_projects || '').trim(),
+        clients: String(settings.stat_clients || '').trim(),
+        years: String(settings.stat_experience || '').replace(/\s*years?/i, '').trim(),
+      }}
     />
   );
 }

@@ -1,8 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getCourseBySlug, getCourses, getSettings, getServiceBySlug } from '@/lib/data';
-import CourseDetailPageClient, { CourseData } from '@/components/CourseDetailPageClient';
+import { getCourseBySlug, getCourses, getSettings, getServiceBySlug, getTeam } from '@/lib/data';
+import CourseDetailPage from '@/components/pages/CourseDetailPage';
+import { campusName, findTeamMember, realVideoUrl, summarizeCourse } from '@/components/pages/course-data';
+import { courseOptions } from '@/components/pages/academy';
+import { COURSE_EXTRAS, COURSE_EXTRAS_ALIASES } from '@/components/pages/course-extras';
+import { displayPhone, serviceName, waLink } from '@/components/pages/service-data';
 import JsonLd from '@/components/JsonLd';
 import {
   getCanonicalUrl,
@@ -12,6 +16,7 @@ import {
   breadcrumbSchema,
   BUSINESS,
   absoluteUrl,
+  faqSchema,
 } from '@/lib/seo';
 import { SERVICE_IMAGES } from '@/lib/services';
 import { courseSeoFaqs, courseShortName, readCourseFacts, COURSE_SERVICE } from '@/lib/seo-content';
@@ -77,10 +82,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CourseDetailPage({ params }: Props) {
-  const [course, settings] = await Promise.all([
+export default async function CourseDetailRoute({ params }: Props) {
+  const [course, settings, allCourses, team] = await Promise.all([
     getCourseBySlug(params.slug),
     getSettings(),
+    getCourses(),
+    getTeam(),
   ]);
 
   if (!course) {
@@ -93,40 +100,11 @@ export default async function CourseDetailPage({ params }: Props) {
   }
 
   const effectiveTitle = course.title || KNOWN_ACADEMY_SLUGS[params.slug] || 'Academy Course';
+  const slug = course.slug || params.slug;
   const whatsappNum = settings.whatsapp_number || '923165478855';
+  const whatsappMsg = `Assalam o Alaikum, I would like to inquire about the next batch of ${effectiveTitle} at DCS Academy.`;
 
-  const learningOutcomes = course?.what_you_will_learn
-    ? course.what_you_will_learn.split('\n').map((p: string) => p.trim()).filter((p: string) => p.length > 0)
-    : undefined;
-
-  const syllabusModules = course?.syllabus
-    ? course.syllabus.split('\n').map((m: string) => m.trim()).filter((m: string) => m.length > 0).map((title: string, idx: number) => ({
-        week: `${idx + 1}`,
-        title: title,
-        subtitle: 'Comprehensive practical coverage',
-        topics: [title, 'Hands-on lab exercises', 'Live project implementation'],
-        project: `Practical Module ${idx + 1} Exercise`,
-      }))
-    : undefined;
-
-  const courseData: CourseData = {
-    slug: params.slug,
-    title: effectiveTitle,
-    overview: course?.overview,
-    duration: course?.duration,
-    intro_video_url: course?.intro_video_url,
-    learning_outcomes: learningOutcomes,
-    modules: syllabusModules,
-    mentor: course?.instructor_name
-      ? {
-          name: course.instructor_name,
-          designation: course.instructor_designation || 'Senior Faculty Mentor',
-          bio: course.instructor_bio || 'Experienced practitioner leading hands-on training labs at DCS Academy.',
-        }
-      : undefined,
-  };
-
-  const linkedServiceSlug = COURSE_SERVICE[course.slug || params.slug];
+  const linkedServiceSlug = COURSE_SERVICE[slug];
   const linkedService = linkedServiceSlug ? await getServiceBySlug(linkedServiceSlug) : null;
   const shortName = courseShortName(effectiveTitle);
   const facts = readCourseFacts(course?.overview);
@@ -138,13 +116,35 @@ export default async function CourseDetailPage({ params }: Props) {
     phone: '+92 316 5478855',
   });
 
+  // Course-specific FAQs first, then fee, schedule and location answers built from the course record
+  const extras = COURSE_EXTRAS[COURSE_EXTRAS_ALIASES[slug] || slug];
+  const baseFaqs = extras?.faqs || [];
+  const faqs = [
+    ...baseFaqs,
+    ...seoFaqs.filter((extra) => !baseFaqs.some((b) => b.question.toLowerCase() === extra.question.toLowerCase())),
+  ];
+
+  const summaries = (allCourses as any[]).map((c) =>
+    summarizeCourse({ slug: String(c.slug || ''), title: String(c.title || ''), overview: c.overview, duration: c.duration })
+  );
+  const index = summaries.findIndex((c) => c.slug === slug);
+  // Other programs: the next three courses in the academy order
+  const others = summaries
+    .slice(index + 1)
+    .concat(summaries.slice(0, Math.max(index, 0)))
+    .filter((c) => c.slug !== slug)
+    .slice(0, 3);
+
+  const instructorName = String(course.instructor_name || '').trim();
+  const member = instructorName ? findTeamMember(instructorName, team as any[]) : undefined;
+
   return (
     <>
       <JsonLd
         data={[
           courseSchema({
             name: effectiveTitle,
-            slug: course.slug || params.slug,
+            slug,
             description: [course?.overview, course?.target_audience].filter(Boolean).join(' '),
             duration: course?.duration,
             priceFromPkr: facts.feeFromPkr,
@@ -152,17 +152,40 @@ export default async function CourseDetailPage({ params }: Props) {
           }),
           breadcrumbSchema([
             { name: 'Courses', path: '/courses' },
-            { name: effectiveTitle, path: `/courses/${course.slug || params.slug}` },
+            { name: effectiveTitle, path: `/courses/${slug}` },
           ]),
         ]}
       />
-      <CourseDetailPageClient
-        course={courseData}
-        extraFaqs={seoFaqs}
+      <JsonLd data={faqSchema(faqs)} />
+      <CourseDetailPage
+        course={{
+          ...summarizeCourse({ slug, title: effectiveTitle, overview: course.overview, duration: course.duration }),
+          overview: course.overview,
+          whatYouWillLearn: course.what_you_will_learn,
+          syllabus: course.syllabus,
+          targetAudience: course.target_audience,
+          videoUrl: realVideoUrl(course.intro_video_url),
+          instructor: instructorName
+            ? {
+                name: instructorName,
+                designation: course.instructor_designation,
+                bio: course.instructor_bio,
+                photo: course.instructor_photo || member?.photo || undefined,
+              }
+            : undefined,
+        }}
+        extras={extras}
+        faqs={faqs}
+        others={others}
+        options={courseOptions(summaries)}
         relatedService={
-          linkedService ? { title: linkedService.title, href: `/services/${linkedService.slug}` } : undefined
+          linkedService
+            ? { name: serviceName(linkedService.slug, linkedService.title), href: `/services/${linkedService.slug}` }
+            : undefined
         }
-        whatsappNumber={whatsappNum}
+        whatsappHref={waLink(whatsappNum, whatsappMsg)}
+        phone={displayPhone(settings.company_phone, whatsappNum)}
+        campus={campusName(settings.company_address)}
       />
     </>
   );

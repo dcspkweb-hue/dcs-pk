@@ -1,0 +1,3 @@
+/** Service drawing: software-application-development. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><path class=\"l\" d=\"M160 40v30M160 130v30M110 74l24 14M186 112l24 14M110 126l24-14M186 88l24-14\"></path><path class=\"g\" d=\"M160 68l28 16v32l-28 16-28-16V84z\"></path><g class=\"s\"><path d=\"M160 12l16 9v19l-16 9-16-9V21z\"></path><path d=\"M160 151l16 9v19l-16 9-16-9v-19z\"></path><path d=\"M94 52l16 9v19l-16 9-16-9V61z\"></path><path d=\"M226 52l16 9v19l-16 9-16-9V61z\"></path><path d=\"M94 111l16 9v19l-16 9-16-9v-19z\"></path><path d=\"M226 111l16 9v19l-16 9-16-9v-19z\"></path></g></svg>";
+export default svg;

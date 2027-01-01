@@ -1,0 +1,3 @@
+/** Service drawing: domain-hosting-it-support. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><path class=\"l\" d=\"M30 40h260M30 84h260M30 128h260\" opacity=\".4\"></path><path class=\"a\" d=\"M30 84h66l10-10 10 18 12-26 12 30 10-12h140\"></path><circle class=\"a f\" cx=\"290\" cy=\"84\" r=\"6\"></circle><g><rect class=\"s\" x=\"62\" y=\"140\" width=\"196\" height=\"28\" rx=\"6\"></rect><circle class=\"a f\" cx=\"80\" cy=\"154\" r=\"4\"></circle><circle class=\"a f\" cx=\"94\" cy=\"154\" r=\"4\"></circle><path class=\"l\" d=\"M180 154h60\"></path></g></svg>";
+export default svg;

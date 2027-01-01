@@ -1,0 +1,3 @@
+/** Course drawing: cyber. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><rect class=\"l\" x=\"40\" y=\"26\" width=\"240\" height=\"148\" rx=\"10\"></rect><path class=\"l\" d=\"M40 50h240\"></path><circle class=\"a f\" cx=\"54\" cy=\"38\" r=\"3\"></circle><circle class=\"l\" cx=\"66\" cy=\"38\" r=\"3\"></circle><path class=\"a\" d=\"M58 72l10 8-10 8M76 90h28\"></path><path class=\"l\" d=\"M58 110h56M58 126h40M58 142h62\"></path><g class=\"m2\"><path class=\"g\" d=\"M206 66l38 14v28c0 24-16 38-38 46-22-8-38-22-38-46V80z\"></path><path class=\"k\" d=\"M190 108l12 12 22-24\"></path></g></svg>";
+export default svg;

@@ -1,0 +1,3 @@
+/** Service drawing: ecommerce-development. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><path class=\"l d\" d=\"M92 100h46M186 100h46\"></path><path class=\"l\" d=\"M30 72h10l8 42h34l7-30H44\"></path><circle class=\"l\" cx=\"54\" cy=\"126\" r=\"5\"></circle><circle class=\"l\" cx=\"76\" cy=\"126\" r=\"5\"></circle><rect class=\"g\" x=\"138\" y=\"80\" width=\"52\" height=\"38\" rx=\"6\"></rect><path class=\"k\" d=\"M138 92h52M146 108h14\"></path><path class=\"a\" d=\"M234 84l28-12 28 12v34l-28 12-28-12zM234 84l28 12 28-12M262 96v34\"></path><circle class=\"a f p1\" cx=\"92\" cy=\"100\" r=\"4\"></circle></svg>";
+export default svg;

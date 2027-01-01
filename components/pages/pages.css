@@ -1,0 +1,475 @@
+/* Services and academy pages (/services, /services/[slug], /courses, /courses/[slug]).
+   The first part is the approved design's CSS (dcs-pages-kit), every selector scoped under .sv:not(#sv-a)
+   so the older rules in globals.css cannot reach in. The mockup's own header rules are left out: the site
+   keeps its real header. Project additions follow at the end. */
+.sv:not(#sv-a){container-type:inline-size;background:#FFF;color:#11143A;font:500 18px/1.55 var(--font-sv),system-ui,sans-serif}
+.sv:not(#sv-a) *{box-sizing:border-box}
+.sv:not(#sv-a) a{color:inherit;text-decoration:none}
+.sv:not(#sv-a) :is(h1,h2,h3,p,ul,ol,dl,dd){margin:0;padding:0}
+.sv:not(#sv-a) dl.w{margin:0 auto}
+.sv:not(#sv-a) h1,.sv:not(#sv-a) h2,.sv:not(#sv-a) .num{font-family:var(--font-cond-nf),'Arial Narrow',sans-serif;font-weight:700;line-height:1.1}
+.sv:not(#sv-a) .w{width:min(1320px,100% - 120px);margin:0 auto}
+.sv:not(#sv-a) .hero,.sv:not(#sv-a) .proc,.sv:not(#sv-a) .feat{background:#0B0E2A;color:#FFF}
+.sv:not(#sv-a) .btn{display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 28px;border-radius:13px;font-size:19px;font-weight:700;border:1.500px solid rgba(255,255,255,.55);white-space:nowrap}
+.sv:not(#sv-a) .gold{background:#F9A63A;color:#11143A;border-color:#F9A63A}
+.sv:not(#sv-a) .cta{display:flex;gap:12px;margin-top:30px}
+.sv:not(#sv-a) .feat{color:#FFF}
+.sv:not(#sv-a) .hero{overflow:hidden;background:radial-gradient(70% 60% at 74% 112%,rgba(249,166,58,.34),rgba(249,166,58,0)),radial-gradient(50% 70% at 20% 0,rgba(58,60,150,.35),rgba(58,60,150,0)),#0B0E2A}
+.sv:not(#sv-a) .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);gap:40px;align-items:center;padding:36px 0 76px}
+.sv:not(#sv-a) .hero h1{font-size:74px;line-height:1.060;text-wrap:balance}
+.sv:not(#sv-a) .hero p{font-size:21px;line-height:1.5;color:#E3E4F2;margin-top:22px;max-width:540px}
+.sv:not(#sv-a) .hero svg{width:100%;height:auto;display:block}
+.sv:not(#sv-a) .cr{font-size:16px;color:#FFC773;font-weight:600;margin-bottom:16px}
+.sv:not(#sv-a) .h2{font-size:52px;text-wrap:balance;max-width:720px}
+.sv:not(#sv-a) .sub{font-size:20px;color:#474B70;margin-top:14px}
+.sv:not(#sv-a) .feat{border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.100fr);gap:32px;align-items:center;padding:48px 52px;margin-top:44px}
+.sv:not(#sv-a) .feat h3{font:700 46px/1.1 var(--font-cond-nf),'Arial Narrow',sans-serif}
+.sv:not(#sv-a) .feat p{color:#E3E4F2;font-size:20px;margin-top:14px;max-width:420px}
+.sv:not(#sv-a) .feat li{list-style:none;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:600}
+.sv:not(#sv-a) .feat ul{margin:24px 0 26px;max-width:420px}
+.sv:not(#sv-a) .feat svg{width:100%;height:auto}
+.sv:not(#sv-a) .more{color:#FFC773;font-weight:700;border-bottom:2px solid #FFC773;padding-bottom:3px}
+.sv:not(#sv-a) .grp{display:flex;align-items:baseline;gap:18px;margin:68px 0 24px}
+.sv:not(#sv-a) .grp h3{font:700 36px/1.1 var(--font-cond-nf),'Arial Narrow',sans-serif}
+.sv:not(#sv-a) .grp span{color:#474B70;font-size:19px}
+.sv:not(#sv-a) .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 28px}
+.sv:not(#sv-a) .c5{grid-column:span 5}
+.sv:not(#sv-a) .c6{grid-column:span 6}
+.sv:not(#sv-a) .c7{grid-column:span 7}
+.sv:not(#sv-a) .it{display:flex;flex-direction:column;gap:16px}
+.sv:not(#sv-a) .pic{height:270px;border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sv:not(#sv-a) .it b{display:block;font-size:24px;line-height:1.25}
+.sv:not(#sv-a) .it .t{color:#474B70}
+.sv:not(#sv-a) .it .ar{display:none}
+.sv:not(#sv-a) .navy{background:#101336;--l:#9EA2D6;--s:#232860;--a:#FFC773;--g:#F9A63A}
+.sv:not(#sv-a) .sand{background:#FFE9C7;--l:#7D6A55;--s:#FFF8EC;--a:#B4610A;--g:#F9A63A}
+.sv:not(#sv-a) .ind{background:#DEDFF3;--l:#5E629C;--s:#FFF;--a:#2B2F7A;--g:#F9A63A}
+.sv:not(#sv-a) .v{height:86%;max-width:92%;fill:none;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.sv:not(#sv-a) .v .l{stroke:var(--l)}
+.sv:not(#sv-a) .v .a{stroke:var(--a)}
+.sv:not(#sv-a) .v .s{fill:var(--s);stroke:var(--l);stroke-width:1.400}
+.sv:not(#sv-a) .v .g{fill:var(--g);stroke:none}
+.sv:not(#sv-a) .v .k{stroke:#11143A}
+.sv:not(#sv-a) .v .f{fill:var(--a);stroke:none}
+.sv:not(#sv-a) .v .d{stroke-dasharray:4 6}
+.sv:not(#sv-a) .proc{margin-top:96px;padding:68px 0}
+.sv:not(#sv-a) .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:52px;list-style:none;position:relative}
+.sv:not(#sv-a) .steps::before{content:"";position:absolute;left:0;right:12%;top:13px;height:2px;background:#F9A63A}
+.sv:not(#sv-a) .steps li{padding:46px 32px 0 0;position:relative;color:#D5D7EC}
+.sv:not(#sv-a) .steps li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:#0B0E2A;border:5px solid #F9A63A}
+.sv:not(#sv-a) .steps b{display:block;color:#FFF;font-size:25px;margin-bottom:6px}
+.sv:not(#sv-a) .why{display:grid;grid-template-columns:minmax(0,1.250fr) minmax(0,1fr);gap:80px;padding:92px 0}
+.sv:not(#sv-a) .why ul{list-style:none;margin-top:30px}
+.sv:not(#sv-a) .why li{padding:18px 0;border-top:1px solid #D9DAE8;color:#474B70}
+.sv:not(#sv-a) .why li b{display:block;color:#11143A;font-size:21px}
+.sv:not(#sv-a) .nums{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px;align-content:center;align-items:start}
+.sv:not(#sv-a) .num{font-size:76px;color:#11143A}
+.sv:not(#sv-a) .nums dt{color:#474B70;font-size:19px}
+.sv:not(#sv-a) .nums div{display:flex;flex-direction:column-reverse}
+.sv:not(#sv-a) .gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#FFE9C7}
+.sv:not(#sv-a) .gl div{padding:28px 30px}
+.sv:not(#sv-a) .gl div+div{border-left:1px solid #EBC98F}
+.sv:not(#sv-a) .gl dt{font-size:16px;color:#6B4A16;font-weight:600}
+.sv:not(#sv-a) .gl dd{font-size:20px;font-weight:700;line-height:1.35}
+.sv:not(#sv-a) .read{display:grid;grid-template-columns:290px minmax(0,1fr);gap:88px;padding:66px 0 30px;align-items:start}
+.sv:not(#sv-a) .toc{position:sticky;top:24px;font-size:16px;line-height:1.4}
+.sv:not(#sv-a) .toc b{display:block;font-size:17px;margin-bottom:10px}
+.sv:not(#sv-a) .toc a{display:block;padding:9px 0 9px 16px;border-left:2px solid #D9DAE8;color:#474B70}
+.sv:not(#sv-a) .toc a.on{border-color:#F9A63A;color:#11143A;font-weight:700}
+.sv:not(#sv-a) .toc summary{display:none}
+.sv:not(#sv-a) .art{max-width:800px}
+.sv:not(#sv-a) .art>*{max-width:680px}
+.sv:not(#sv-a) .art p{margin-top:16px}
+.sv:not(#sv-a) .art>p:first-child{font-size:23px;line-height:1.5;margin:0;max-width:none}
+.sv:not(#sv-a) .art h2{font-size:40px;margin-top:50px;max-width:none;scroll-margin-top:20px}
+.sv:not(#sv-a) .art h3{font-size:22px;line-height:1.3;margin-top:32px}
+.sv:not(#sv-a) .art p a,.sv:not(#sv-a) .art li a{color:#2B2F9A;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.sv:not(#sv-a) .art ul{list-style:none;margin-top:16px;max-width:none}
+.sv:not(#sv-a) .art ul li{padding:8px 0 8px 34px;border-top:1px solid #E6E7F1;position:relative}
+.sv:not(#sv-a) .art ul li::before{content:"";position:absolute;left:4px;top:17px;width:11px;height:6px;border-left:2.500px solid #C7740F;border-bottom:2.500px solid #C7740F;transform:rotate(-45deg)}
+.sv:not(#sv-a) .art ol{list-style:none;counter-reset:n;margin-top:24px;max-width:none}
+.sv:not(#sv-a) .art ol li{counter-increment:n;position:relative;padding:0 0 26px 62px}
+.sv:not(#sv-a) .art ol li::before{content:counter(n);position:absolute;left:0;top:-4px;width:38px;height:38px;border-radius:50%;background:#11143A;color:#FFC773;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sv:not(#sv-a) .art ol li:not(:last-child)::after{content:"";position:absolute;left:18px;top:38px;bottom:8px;width:2px;background:#D9DAE8}
+.sv:not(#sv-a) .faq{padding:34px 0 66px}
+.sv:not(#sv-a) .faq details{border-top:1px solid #D9DAE8;padding:16px 0}
+.sv:not(#sv-a) .faq summary{cursor:pointer;font-size:21px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.sv:not(#sv-a) .faq summary::after{content:"+";color:#C7740F;font-size:28px;line-height:1}
+.sv:not(#sv-a) .faq details[open] summary::after{content:"–"}
+.sv:not(#sv-a) .faq p{margin-top:10px;max-width:720px;color:#474B70}
+.sv:not(#sv-a) .fq{display:grid;grid-template-columns:290px minmax(0,1fr);gap:88px}
+.sv:not(#sv-a) .fb{display:grid;grid-template-columns:minmax(0,1.300fr) minmax(0,1fr);gap:80px;padding:54px 0}
+.sv:not(#sv-a) .fb ul{list-style:none;margin-top:22px;columns:2;column-gap:36px}
+.sv:not(#sv-a) .fb li{padding:13px 0;border-top:1px solid #D9DAE8;font-weight:600;break-inside:avoid}
+.sv:not(#sv-a) .fb p{font-size:22px;line-height:1.5;margin-top:22px}
+.sv:not(#sv-a) .rel{padding:64px 0 66px}
+.sv:not(#sv-a) .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border-top:2px solid #11143A}
+.sv:not(#sv-a) .row a{padding:22px 24px 0 0;font-size:20px;font-weight:700;line-height:1.35}
+.sv:not(#sv-a) .row span{display:block;color:#9A5508;font-size:16px;font-weight:600;margin-bottom:6px}
+.sv:not(#sv-a) .art .sec{border-top:1px solid #D9DAE8;padding:17px 0;max-width:none}
+.sv:not(#sv-a) .art .sec+.sec{margin:0}
+.sv:not(#sv-a) .art .sec summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sv:not(#sv-a) .art .sec summary::after{content:"+";color:#C7740F;font-size:28px;font-weight:700;line-height:1}
+.sv:not(#sv-a) .art .sec[open] summary::after{content:"–"}
+.sv:not(#sv-a) .art .sec h2{margin:0;font-size:25px}
+.sv:not(#sv-a) .art>:not(.sec)+.sec{margin-top:40px}
+.sv:not(#sv-a) .fm{background:radial-gradient(60% 70% at 12% 110%,rgba(249,166,58,.34),rgba(249,166,58,0)),#0B0E2A;color:#FFF;padding:76px 0}
+.sv:not(#sv-a) .fm .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.250fr);gap:80px;align-items:center}
+.sv:not(#sv-a) .fm h2{font-size:58px;text-wrap:balance}
+.sv:not(#sv-a) .fm .lead{font-size:21px;line-height:1.5;color:#E3E4F2;margin-top:18px;max-width:440px}
+.sv:not(#sv-a) .fm .pt{list-style:none;margin-top:30px;max-width:440px}
+.sv:not(#sv-a) .fm .pt li{padding:14px 0;border-top:1px solid rgba(255,255,255,.2);color:#D5D7EC;font-size:17px}
+.sv:not(#sv-a) .fm .pt b{display:block;color:#FFF;font-size:20px}
+.sv:not(#sv-a) .fc{background:#FFF;color:#11143A;border-radius:24px;padding:38px 40px;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.sv:not(#sv-a) .fc form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.sv:not(#sv-a) .fc .full{grid-column:1/-1}
+.sv:not(#sv-a) .fc label{display:block;font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.sv:not(#sv-a) .fc label span{font-weight:500;color:#5A5E80}
+.sv:not(#sv-a) .fc input,.sv:not(#sv-a) .fc select,.sv:not(#sv-a) .fc textarea{width:100%;height:54px;border:1.500px solid #8A8EAE;border-radius:11px;background:#FFF;color:#11143A;font:500 17px var(--font-sv),system-ui,sans-serif;padding:0 15px}
+.sv:not(#sv-a) .fc textarea{height:112px;padding:13px 15px;resize:vertical;line-height:1.45}
+.sv:not(#sv-a) .fc :is(input,select,textarea):focus-visible,.sv:not(#sv-a) .fc button:focus-visible{outline:3px solid #F9A63A;outline-offset:2px;border-color:#11143A}
+.sv:not(#sv-a) .fc button{width:100%;height:58px;border:0;border-radius:13px;background:#F9A63A;color:#11143A;font:700 19px var(--font-sv),system-ui,sans-serif;cursor:pointer}
+.sv:not(#sv-a) .fc .nt{font-size:15px;color:#5A5E80;text-align:center;line-height:1.4}
+.sv:not(#sv-a) .fc .ok{text-align:center}
+.sv:not(#sv-a) .fc .ok i{display:flex;width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:#FFE9C7;align-items:center;justify-content:center}
+.sv:not(#sv-a) .fc .ok b{display:block;font:700 36px/1.15 var(--font-cond-nf),'Arial Narrow',sans-serif}
+.sv:not(#sv-a) .fc .ok p{margin-top:10px;color:#474B70}
+.sv:not(#sv-a) .cs{margin-top:36px;border-bottom:1px solid #D9DAE8}
+.sv:not(#sv-a) .co{display:grid;grid-template-columns:190px minmax(0,1fr) 130px 190px 30px;gap:34px;align-items:center;padding:24px 0;border-top:1px solid #D9DAE8}
+.sv:not(#sv-a) .co .pic{height:124px;border-radius:16px}
+.sv:not(#sv-a) .co h3{font-size:25px;line-height:1.25;font-weight:700}
+.sv:not(#sv-a) .co .t{color:#474B70;font-size:17px;display:block;margin-top:5px}
+.sv:not(#sv-a) .co .len b,.sv:not(#sv-a) .co .fee b{display:block;font-size:20px}
+.sv:not(#sv-a) .co .len span,.sv:not(#sv-a) .co .fee span{font-size:16px;color:#474B70}
+.sv:not(#sv-a) .co .ar{color:#9A5508;font-size:26px}
+.sv:not(#sv-a) .mo{display:flex;gap:4px;margin:0 0 9px}
+.sv:not(#sv-a) .mo i{width:30px;height:8px;border-radius:4px;background:#E4E5F0}
+.sv:not(#sv-a) .mo i.y{background:#F9A63A}
+.sv:not(#sv-a) .co .mob{display:none}
+.sv:not(#sv-a) .corp{display:flex;justify-content:space-between;align-items:center;gap:40px;background:#0B0E2A;color:#FFF;border-radius:22px;padding:34px 40px;margin-top:44px}
+.sv:not(#sv-a) .corp h3{font:700 32px/1.15 var(--font-cond-nf),'Arial Narrow',sans-serif}
+.sv:not(#sv-a) .corp p{color:#E3E4F2;margin-top:8px;max-width:640px}
+.sv:not(#sv-a) .jr{background:#FFE9C7;color:#11143A}
+.sv:not(#sv-a) .jr .steps::before{background:#11143A}
+.sv:not(#sv-a) .jr .steps li{color:#5A4320}
+.sv:not(#sv-a) .jr .steps b{color:#11143A}
+.sv:not(#sv-a) .jr .steps li::before{background:#FFE9C7;border-color:#11143A}
+.sv:not(#sv-a) .men{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+.sv:not(#sv-a) .men .ph0{width:100%;aspect-ratio:1;border-radius:18px;background:#DEDFF3;color:#474B70;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sv:not(#sv-a) .men b{display:block;font-size:21px;margin-top:14px;line-height:1.3}
+.sv:not(#sv-a) .men span{color:#474B70;font-size:17px}
+.sv:not(#sv-a) .rs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:30px;list-style:none}
+.sv:not(#sv-a) .rs li{padding:18px 0;border-top:1px solid #D9DAE8;color:#474B70}
+.sv:not(#sv-a) .rs b{display:block;color:#11143A;font-size:21px}
+.sv:not(#sv-a) .gl.five{grid-template-columns:1fr 1.150fr 1.100fr 1.250fr .9fr}
+.sv:not(#sv-a) .cd{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:84px;align-items:start;padding:80px 0 30px}
+.sv:not(#sv-a) .cd h2{font-size:42px}
+.sv:not(#sv-a) .cd section+section{margin-top:76px}
+.sv:not(#sv-a) .en{position:sticky;top:24px;background:#0B0E2A;color:#FFF;border-radius:22px;padding:30px}
+.sv:not(#sv-a) .en h3{font:700 30px/1.15 var(--font-cond-nf),'Arial Narrow',sans-serif}
+.sv:not(#sv-a) .en .big{font:700 44px/1.1 var(--font-cond-nf),'Arial Narrow',sans-serif;color:#FFC773;margin-top:14px}
+.sv:not(#sv-a) .en dl{margin:20px 0!important}
+.sv:not(#sv-a) .en dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18);font-size:17px}
+.sv:not(#sv-a) .en dt{color:#C9CCE8}
+.sv:not(#sv-a) .en dd{font-weight:700;text-align:right}
+.sv:not(#sv-a) .en .btn{width:100%;height:54px;margin-top:10px;font-size:18px}
+.sv:not(#sv-a) .wk{list-style:none;margin-top:30px!important;position:relative}
+.sv:not(#sv-a) .wk::before{content:"";position:absolute;left:31px;top:20px;bottom:40px;width:2px;background:#F0C98D}
+.sv:not(#sv-a) .wk li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px;padding-bottom:28px;position:relative}
+.sv:not(#sv-a) .wk i{width:64px;height:64px;border-radius:50%;background:#FFE9C7;font:700 24px/64px var(--font-cond-nf),'Arial Narrow',sans-serif;text-align:center}
+.sv:not(#sv-a) .wk li:last-child i{background:#F9A63A}
+.sv:not(#sv-a) .wk b{display:block;font-size:22px;line-height:1.3;padding-top:6px}
+.sv:not(#sv-a) .wk span{color:#474B70}
+.sv:not(#sv-a) .ou{list-style:none;columns:2;column-gap:44px;margin-top:24px!important}
+.sv:not(#sv-a) .ou li{break-inside:avoid;padding:14px 0 14px 32px;border-top:1px solid #D9DAE8;position:relative;line-height:1.45}
+.sv:not(#sv-a) .ou li::before{content:"";position:absolute;left:3px;top:22px;width:11px;height:6px;border-left:2.500px solid #C7740F;border-bottom:2.500px solid #C7740F;transform:rotate(-45deg)}
+.sv:not(#sv-a) .to{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sv:not(#sv-a) .to span{background:#EEEFF8;border-radius:10px;padding:9px 16px;font-weight:600}
+.sv:not(#sv-a) .me{display:grid;grid-template-columns:200px minmax(0,1fr);gap:34px;align-items:center;margin-top:26px}
+.sv:not(#sv-a) .me .ph0{width:200px;height:240px;border-radius:18px;background:#DEDFF3;color:#474B70;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sv:not(#sv-a) .me b{font-size:26px}
+.sv:not(#sv-a) .me span{display:block;color:#9A5508;font-weight:600}
+.sv:not(#sv-a) .me p{margin-top:10px;color:#474B70}
+.sv:not(#sv-a) .grow{transform-box:fill-box;transform-origin:bottom;animation:sv-grow 1.200s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes sv-grow{from{transform:scaleY(.15)}}
+.sv:not(#sv-a) .bar{display:none}
+.sv:not(#sv-a) .beam{animation:sv-sweep 6s ease-in-out infinite alternate}
+.sv:not(#sv-a) .ping{transform-box:fill-box;transform-origin:center;animation:sv-ping 2.400s ease-out infinite}
+.sv:not(#sv-a) .flow{stroke-dasharray:3 9;animation:sv-flow 1.800s linear infinite;opacity:.8}
+.sv:not(#sv-a) .ph{animation:sv-ph 5s ease-in-out infinite alternate}
+.sv:not(#sv-a) .p1{animation:sv-p1 3s ease-in-out infinite}
+.sv:not(#sv-a) .m2{animation:sv-lift 3.500s ease-in-out infinite alternate}
+@keyframes sv-sweep{from{transform:translateX(-120px)}to{transform:translateX(250px)}}
+@keyframes sv-ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.600);opacity:0}}
+@keyframes sv-flow{to{stroke-dashoffset:-24}}
+@keyframes sv-ph{to{transform:translateX(110px)}}
+@keyframes sv-p1{to{transform:translateX(46px)}}
+@keyframes sv-lift{to{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){
+.sv:not(#sv-a) *{animation:none!important}
+}
+@container (max-width:800px){
+.sv:not(#sv-a) .w{width:calc(100% - 40px)}
+.sv:not(#sv-a) .hero .w{grid-template-columns:minmax(0,1fr);gap:20px;padding:14px 0 36px}
+.sv:not(#sv-a) .hero h1{font-size:43px}
+.sv:not(#sv-a) .hero p{font-size:17px;margin-top:14px}
+.sv:not(#sv-a) .cta{margin-top:20px;gap:10px}
+.sv:not(#sv-a) .btn{height:54px;padding:0 14px;font-size:17px}
+.sv:not(#sv-a) .cta .gold{flex:1}
+.sv:not(#sv-a) .lab{display:none}
+.sv:not(#sv-a) .cr{font-size:15px;margin-bottom:10px}
+.sv:not(#sv-a){font-size:17px}
+.sv:not(#sv-a) .h2{font-size:35px}
+.sv:not(#sv-a) .sub{font-size:17px}
+.sv:not(#sv-a) .feat{grid-template-columns:minmax(0,1fr);padding:28px 22px;margin-top:26px;border-radius:20px;gap:18px}
+.sv:not(#sv-a) .feat h3{font-size:33px}
+.sv:not(#sv-a) .feat p{font-size:17px}
+.sv:not(#sv-a) .feat svg{order:-1}
+.sv:not(#sv-a) .feat ul{margin:16px 0 20px}
+.sv:not(#sv-a) .grp{display:block;margin:44px 0 10px}
+.sv:not(#sv-a) .grp h3{font-size:28px}
+.sv:not(#sv-a) .grp span{font-size:16px}
+.sv:not(#sv-a) .grid{display:block}
+.sv:not(#sv-a) .it{flex-direction:row;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #E6E7F1}
+.sv:not(#sv-a) .pic{flex:none;width:98px;height:76px;border-radius:12px}
+.sv:not(#sv-a) .it>span:nth-child(2){flex:1}
+.sv:not(#sv-a) .it b{font-size:18px}
+.sv:not(#sv-a) .it .t{font-size:15px;line-height:1.35;display:block}
+.sv:not(#sv-a) .it .ar{display:block;color:#9A5508;font-size:22px}
+.sv:not(#sv-a) .proc{margin-top:52px;padding:50px 0}
+.sv:not(#sv-a) .steps{display:block;margin-top:28px}
+.sv:not(#sv-a) .steps::before{left:9px;right:auto;top:8px;bottom:60px;width:2px;height:auto}
+.sv:not(#sv-a) .steps li{padding:0 0 26px 40px}
+.sv:not(#sv-a) .steps b{font-size:21px;line-height:1.3}
+.sv:not(#sv-a) .why{grid-template-columns:minmax(0,1fr);gap:34px;padding:52px 0}
+.sv:not(#sv-a) .why ul{margin-top:18px}
+.sv:not(#sv-a) .why li{padding:14px 0}
+.sv:not(#sv-a) .why li b{font-size:19px}
+.sv:not(#sv-a) .num{font-size:50px}
+.sv:not(#sv-a) .nums{gap:22px 16px}
+.sv:not(#sv-a) .nums dt{font-size:16px}
+.sv:not(#sv-a) .gl{grid-template-columns:1fr 1fr}
+.sv:not(#sv-a) .gl div{padding:18px 20px}
+.sv:not(#sv-a) .gl div+div{border-left:0}
+.sv:not(#sv-a) .gl div:nth-child(even){border-left:1px solid #EBC98F}
+.sv:not(#sv-a) .gl div:nth-child(n+3){border-top:1px solid #EBC98F}
+.sv:not(#sv-a) .gl dt{font-size:15px}
+.sv:not(#sv-a) .gl dd{font-size:17px}
+.sv:not(#sv-a) .read{display:block;padding:24px 0 10px}
+.sv:not(#sv-a) .toc{position:static;border:1px solid #D9DAE8;border-radius:12px;margin-bottom:26px}
+.sv:not(#sv-a) .toc summary{display:flex;justify-content:space-between;padding:15px 18px;font-weight:700;font-size:17px;cursor:pointer}
+.sv:not(#sv-a) .toc b,.sv:not(#sv-a) .toc .deskl{display:none}
+.sv:not(#sv-a) .art>p:first-child{font-size:19px}
+.sv:not(#sv-a) .art h2{font-size:31px;margin-top:46px}
+.sv:not(#sv-a) .art h3{font-size:20px;margin-top:24px}
+.sv:not(#sv-a) .art ol li{padding-left:54px}
+.sv:not(#sv-a) .faq{padding:30px 0 50px}
+.sv:not(#sv-a) .fq,.sv:not(#sv-a) .fb{display:block}
+.sv:not(#sv-a) .faq details:first-of-type{margin-top:18px}
+.sv:not(#sv-a) .faq summary{font-size:18px}
+.sv:not(#sv-a) .fb{padding:46px 0}
+.sv:not(#sv-a) .fb ul{columns:1}
+.sv:not(#sv-a) .fb>div+div{margin-top:36px}
+.sv:not(#sv-a) .fb p{font-size:18px}
+.sv:not(#sv-a) .rel{padding:50px 0}
+.sv:not(#sv-a) .row{display:flex;gap:14px;overflow-x:auto}
+.sv:not(#sv-a) .row a{flex:0 0 230px;padding-right:10px;font-size:18px}
+.sv:not(#sv-a) .fm{padding:54px 0}
+.sv:not(#sv-a) .fm .w{grid-template-columns:minmax(0,1fr);gap:28px}
+.sv:not(#sv-a) .fm h2{font-size:38px}
+.sv:not(#sv-a) .fm .lead{font-size:17px;margin-top:12px}
+.sv:not(#sv-a) .fm .pt{margin-top:18px}
+.sv:not(#sv-a) .fm .pt li{padding:11px 0;font-size:16px}
+.sv:not(#sv-a) .fm .pt b{font-size:18px}
+.sv:not(#sv-a) .fc{padding:24px 20px;border-radius:20px}
+.sv:not(#sv-a) .fc form{grid-template-columns:minmax(0,1fr);gap:16px}
+.sv:not(#sv-a) .cs{margin-top:20px}
+.sv:not(#sv-a) .co{grid-template-columns:92px minmax(0,1fr) 18px;gap:14px;padding:15px 0}
+.sv:not(#sv-a) .co .pic{height:92px;width:92px;border-radius:12px}
+.sv:not(#sv-a) .co h3{font-size:18px}
+.sv:not(#sv-a) .co .t,.sv:not(#sv-a) .co .len,.sv:not(#sv-a) .co .fee{display:none}
+.sv:not(#sv-a) .co .mob{display:block;font-size:15px;color:#474B70;margin-top:4px;line-height:1.4}
+.sv:not(#sv-a) .co .mob b{color:#11143A}
+.sv:not(#sv-a) .co .ar{font-size:22px}
+.sv:not(#sv-a) .corp{display:block;padding:26px 22px;margin-top:26px}
+.sv:not(#sv-a) .corp h3{font-size:27px}
+.sv:not(#sv-a) .corp .btn{margin-top:18px;width:100%}
+.sv:not(#sv-a) .men{grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:24px}
+.sv:not(#sv-a) .men b{font-size:18px;margin-top:10px}
+.sv:not(#sv-a) .men span{font-size:15px;line-height:1.3;display:block}
+.sv:not(#sv-a) .rs{display:block;margin-top:18px}
+.sv:not(#sv-a) .rs li{padding:14px 0}
+.sv:not(#sv-a) .rs b{font-size:19px}
+.sv:not(#sv-a) .gl.five{grid-template-columns:1fr 1fr}
+.sv:not(#sv-a) .gl.five div:last-child{grid-column:1/-1}
+.sv:not(#sv-a) .cd{display:block;padding:44px 0 20px}
+.sv:not(#sv-a) .cd h2{font-size:33px}
+.sv:not(#sv-a) .cd section+section{margin-top:50px}
+.sv:not(#sv-a) .en{position:static;margin-top:46px;padding:24px 20px}
+.sv:not(#sv-a) .ou{columns:1}
+.sv:not(#sv-a) .wk::before{left:23px}
+.sv:not(#sv-a) .wk li{grid-template-columns:48px minmax(0,1fr);gap:16px;padding-bottom:22px}
+.sv:not(#sv-a) .wk i{width:48px;height:48px;line-height:48px;font-size:20px}
+.sv:not(#sv-a) .wk b{font-size:19px;padding-top:0}
+.sv:not(#sv-a) .me{grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.sv:not(#sv-a) .me .ph0{width:96px;height:116px}
+.sv:not(#sv-a) .me b{font-size:20px;line-height:1.25;display:block}
+.sv:not(#sv-a) .me p{grid-column:1/-1}
+.sv:not(#sv-a) .to span{padding:8px 13px;font-size:16px}
+.sv:not(#sv-a) .bar{display:flex;gap:10px;background:#0B0E2A;color:#FFF;padding:12px 20px}
+.sv:not(#sv-a) .bar .btn{height:48px}
+.sv:not(#sv-a) .bar .gold{flex:1}
+}
+@container (min-width:801px){
+.sv:not(#sv-a) .toc .mobl{display:none}
+}
+
+/* ===== Project additions ===== */
+
+/* globals.css forces the condensed font on every element with !important and an id-level selector.
+   The two :not(#…) parts only raise specificity (as in components/home/hero-earth.css), so body text is Barlow. */
+.sv:not(#sv-a):not(#sv-b),
+.sv:not(#sv-a):not(#sv-b) * {
+  font-family: var(--font-sv), system-ui, sans-serif !important;
+}
+.sv:not(#sv-a):not(#sv-b) :is(h1, h2, .num, .feat h3, .grp h3, .fc .ok b) {
+  font-family: var(--font-cond-nf), 'Arial Narrow', sans-serif !important;
+}
+.sv:not(#sv-a) { letter-spacing: normal; text-transform: none; }
+.sv:not(#sv-a) :is(h1, h2, h3, p, li, dt, dd, label, summary) { letter-spacing: normal; text-transform: none; }
+.sv:not(#sv-a) :is(h1, h2, h3) { color: inherit; }
+.sv:not(#sv-a) .pic { position: relative; }
+.sv:not(#sv-a) .pic > svg { display: block; }
+.sv:not(#sv-a) :is(a, button, summary):focus-visible { outline: 3px solid #F9A63A; outline-offset: 3px; border-radius: 6px; }
+.sv:not(#sv-a) :is(a.it, a.feat):focus-visible { outline-offset: 4px; border-radius: 20px; }
+
+/* Legacy globals.css: .gold sets a gold text colour, .num a spaced monospace style, .row a flex column,
+   .gl an absolute overlay. Undo them inside these pages. */
+.sv:not(#sv-a):not(#sv-b) .gold { color: #11143A !important; text-shadow: none; }
+.sv:not(#sv-a) .num { letter-spacing: normal; }
+.sv:not(#sv-a) .row { flex-direction: row; align-items: stretch; }
+.sv:not(#sv-a) .gl { position: static; inset: auto; pointer-events: auto; }
+
+/* The dark hero continues behind the site header, as on the home page (hero-earth.css) */
+.sv:not(#sv-a) > .hero { margin-top: -91px; padding-top: 91px; }
+@media (max-width: 1080px) { .sv:not(#sv-a) > .hero { margin-top: -83px; padding-top: 83px; } }
+@media (max-width: 640px) { .sv:not(#sv-a) > .hero { margin-top: -72px; padding-top: 72px; } }
+body:has(.sv > .hero) header.dcs-header { background: transparent; border-bottom: 0; box-shadow: none; }
+body:has(.sv > .hero) header.dcs-header::before,
+body:has(.sv > .hero) header.dcs-header::after { display: none; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-bar { background: transparent; border-color: transparent; box-shadow: none; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-bar::after { opacity: 0; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav { background: transparent; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-pill { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-logo b { color: #fff; font-family: var(--font-cond-nf), 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-logo small { display: none; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav .dcs-link { color: #fff !important; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav .dcs-link:is(:hover, :focus, .current) { color: #ffc773 !important; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-ghost,
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main { color: #fff !important; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-ghost:hover { background: rgba(255, 255, 255, 0.1) !important; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main:hover { box-shadow: inset 0 0 0 1.5px #ffc773; color: #ffc773 !important; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-burger { background: transparent; border-color: transparent; box-shadow: none; }
+body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-burger i { background: #fff; }
+/* the hero has its own WhatsApp button, so the floating ones wait for the first scroll */
+body:has(.sv > .hero):has(header.dcs-header:not(.scrolled)) :is(.floating-actions-container, .vertical-contact-tab) { opacity: 0; visibility: hidden; }
+
+/* Service and course heroes: a larger version of their own drawing */
+.sv:not(#sv-a) .hero .pic.big { height: 420px; width: 100%; border-radius: 24px; }
+.sv:not(#sv-a) .hero .pic.big .v { width: 92%; height: 86%; }
+@container (max-width:800px) {
+  .sv:not(#sv-a) .hero .pic.big { height: 230px; border-radius: 18px; }
+}
+
+/* Table of contents: one list. On desktop it is always open with a label; on phones a closed <details>. */
+.sv:not(#sv-a) .toc summary::-webkit-details-marker { display: none; }
+.sv:not(#sv-a) .toc summary { list-style: none; }
+@container (min-width:801px) {
+  .sv:not(#sv-a) .toc summary { display: block; font-size: 17px; font-weight: 700; margin-bottom: 10px; pointer-events: none; }
+  .sv:not(#sv-a) .toc summary span { display: none; }
+  .sv:not(#sv-a) .toc::details-content { content-visibility: visible; display: contents; }
+}
+@container (max-width:800px) {
+  .sv:not(#sv-a) .toc a { margin: 0 18px; }
+  .sv:not(#sv-a) .toc[open] { padding-bottom: 12px; }
+}
+
+/* Long text sections: collapsed <details> on phones, always open on desktop.
+   The text is in the HTML either way; the Toc component sets [open] on desktop. */
+@container (min-width:801px) {
+  .sv:not(#sv-a) .art .sec { border: 0; padding: 0; }
+  .sv:not(#sv-a) .art > :not(.sec) + .sec { margin-top: 0; }
+  .sv:not(#sv-a) .art .sec summary { display: block; cursor: default; pointer-events: none; }
+  .sv:not(#sv-a) .art .sec summary::after { content: none; }
+  .sv:not(#sv-a) .art .sec h2 { font-size: 40px; margin-top: 50px; }
+  .sv:not(#sv-a) .art .sec::details-content { content-visibility: visible; display: contents; }
+}
+.sv:not(#sv-a) .art .sec > :not(summary):not(ul):not(ol) { max-width: 680px; }
+.sv:not(#sv-a) :is(.art .sec, .faq) summary::-webkit-details-marker { display: none; }
+.sv:not(#sv-a) .art h2 { scroll-margin-top: 110px; }
+.sv:not(#sv-a) .toc { top: 110px; }
+.sv:not(#sv-a) .read.solo { grid-template-columns: minmax(0, 1fr); }
+.sv:not(#sv-a) .read.solo .art { max-width: 800px; }
+
+/* Inquiry form: globals.css styles every input, label and button; keep the design's fields */
+.sv:not(#sv-a) .fm { scroll-margin-top: 80px; }
+.sv:not(#sv-a):not(#sv-b) .fc :is(input, select, textarea) {
+  width: 100%; height: 54px; margin: 0; padding: 0 15px; border: 1.5px solid #8A8EAE !important; border-radius: 11px !important;
+  background: #FFF !important; color: #11143A !important; font-size: 17px !important; font-weight: 500 !important; line-height: 1.3;
+  box-shadow: none !important; min-height: 0; max-width: none;
+}
+.sv:not(#sv-a):not(#sv-b) .fc textarea { height: 112px; padding: 13px 15px; resize: vertical; line-height: 1.45; }
+.sv:not(#sv-a):not(#sv-b) .fc :is(input, select, textarea):focus-visible { outline: 3px solid #F9A63A !important; outline-offset: 2px; border-color: #11143A !important; }
+.sv:not(#sv-a) .fc :is(input, textarea)::placeholder { color: #6E7291; opacity: 1; }
+.sv:not(#sv-a):not(#sv-b) .fc label { color: #11143A !important; text-transform: none; letter-spacing: normal; }
+.sv:not(#sv-a):not(#sv-b) .fc button { color: #11143A !important; text-transform: none; letter-spacing: normal; box-shadow: none; }
+.sv:not(#sv-a) .fc button:disabled { opacity: .7; cursor: wait; }
+.sv:not(#sv-a) .fc .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sv:not(#sv-a) .fc .err { grid-column: 1 / -1; background: #FDECEA; color: #8A1C12; border-radius: 11px; padding: 12px 15px; font-size: 16px; line-height: 1.45; font-weight: 600; }
+.sv:not(#sv-a) .fc .err a { text-decoration: underline; text-underline-offset: 3px; }
+.sv:not(#sv-a) .fc .ok:focus { outline: none; }
+.sv:not(#sv-a) .fm .pt a { color: inherit; }
+
+/* Mobile bar: fixed above the site's bottom navigation, hidden while the form is on screen */
+@container (max-width:800px) {
+  .sv:not(#sv-a) .bar {
+    position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 99990;
+    box-shadow: 0 -6px 20px rgba(11, 14, 42, 0.35); transition: transform .25s ease, opacity .25s ease;
+  }
+  .sv:not(#sv-a) .bar.off { transform: translateY(140%); opacity: 0; pointer-events: none; }
+}
+@media (max-width: 800px) {
+  body:has(.sv .bar) { padding-bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important; }
+  body:has(.sv .bar) .floating-actions-container { display: none !important; }
+}
+
+/* Drawings pause while off screen (MotionPause sets data-off) */
+.sv:not(#sv-a) svg[data-off] * { animation-play-state: paused !important; }
+
+/* FAQ questions are h3 headings inside <summary>, as the old pages had them */
+.sv:not(#sv-a) .faq summary h3 { font: inherit; margin: 0; color: inherit; }
+/* Description-only service pages start with a heading, not the large intro paragraph */
+.sv:not(#sv-a) .read.solo .art > h2:first-child { margin-top: 0; }
+
+/* ===== Academy pages ===== */
+.sv:not(#sv-a) .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sv:not(#sv-a) .ph0 .ini { font: 700 44px/1 var(--font-cond-nf), 'Arial Narrow', sans-serif; color: #2B2F7A; letter-spacing: .02em; }
+.sv:not(#sv-a):not(#sv-b) .ph0 .ini { font-family: var(--font-cond-nf), 'Arial Narrow', sans-serif !important; }
+.sv:not(#sv-a) .me .ph0 .ini { font-size: 52px; }
+.sv:not(#sv-a) .co h3, .sv:not(#sv-a) .men b, .sv:not(#sv-a) .me b { color: #11143A; }
+.sv:not(#sv-a) .co:focus-visible { outline-offset: 2px; border-radius: 12px; }
+.sv:not(#sv-a) .cd h2 { scroll-margin-top: 110px; }
+.sv:not(#sv-a) .cd .aud { margin-top: 22px; color: #474B70; max-width: 680px; }
+.sv:not(#sv-a) .vid { position: relative; margin-top: 24px; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: #0B0E2A; }
+.sv:not(#sv-a) .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sv:not(#sv-a) .svc-link { margin-top: 26px; font-weight: 600; }
+.sv:not(#sv-a) .svc-link a { color: #2B2F9A; text-decoration: underline; text-underline-offset: 3px; }
+.sv:not(#sv-a) .en { top: 110px; }
+.sv:not(#sv-a) .en h3 { color: #FFF; }
+.sv:not(#sv-a) .en .btn { display: flex; }
+.sv:not(#sv-a) .fc label span { font-weight: 500; color: #5A5E80; }
+@container (max-width:800px) {
+  .sv:not(#sv-a) .me .ph0 .ini { font-size: 34px; }
+  .sv:not(#sv-a) .men .ph0 .ini { font-size: 36px; }
+}

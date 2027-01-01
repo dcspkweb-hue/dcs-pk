@@ -1,0 +1,3 @@
+/** Course drawing: computer. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><rect class=\"l\" x=\"70\" y=\"24\" width=\"180\" height=\"116\" rx=\"10\"></rect><path class=\"l\" d=\"M140 140l-6 28h52l-6-28M116 168h88\"></path><rect class=\"s\" x=\"84\" y=\"40\" width=\"62\" height=\"44\" rx=\"4\"></rect><path class=\"l\" d=\"M84 54h62M84 69h62M104 40v44M125 40v44\"></path><rect class=\"g m2\" x=\"156\" y=\"40\" width=\"80\" height=\"44\" rx=\"4\"></rect><path class=\"k\" d=\"M168 56h52M168 68h34\"></path><path class=\"a\" d=\"M84 102h110M84 116h74\"></path></svg>";
+export default svg;

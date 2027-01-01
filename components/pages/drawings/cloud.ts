@@ -1,0 +1,3 @@
+/** Service drawing: cloud-devops-solutions. Drawn for the approved design (dcs-pages-kit). Trusted static markup. */
+const svg = "<svg class=\"v\" aria-hidden=\"true\" viewBox=\"0 0 320 200\"><path class=\"l\" d=\"M104 92a28 28 0 0 1 6-55 40 40 0 0 1 76-4 30 30 0 0 1 28 59z\"></path><path class=\"l d\" d=\"M112 92v30M144 92v14M176 92v24M208 92v6\"></path><g><rect class=\"s\" x=\"98\" y=\"122\" width=\"28\" height=\"48\" rx=\"4\"></rect><rect class=\"s\" x=\"130\" y=\"106\" width=\"28\" height=\"64\" rx=\"4\"></rect><rect class=\"s\" x=\"162\" y=\"116\" width=\"28\" height=\"54\" rx=\"4\"></rect><rect class=\"g m2\" x=\"194\" y=\"98\" width=\"28\" height=\"72\" rx=\"4\"></rect></g><path class=\"l\" d=\"M84 170h152\"></path></svg>";
+export default svg;

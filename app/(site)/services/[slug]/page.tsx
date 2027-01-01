@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import ServiceDetailPageClient from '@/components/ServiceDetailPageClient';
+import ServiceDetailPageView, { paragraphsHtml } from '@/components/pages/ServiceDetailPage';
+import { displayPhone, serviceOptions, waLink } from '@/components/pages/service-data';
 import JsonLd from '@/components/JsonLd';
 import { getServiceBySlug, getServices, getSettings, getCourses, getPosts } from '@/lib/data';
 import {
@@ -102,7 +103,8 @@ export default async function ServiceDetailPage({ params }: Props) {
   });
 
   const content = getServiceContent(service.slug);
-  const faqs = content ? content.faqs : splitDescription(service.description).faqs;
+  const descParts = splitDescription(service.description);
+  const faqs = content ? content.faqs : descParts.faqs;
 
   return (
     <>
@@ -122,24 +124,22 @@ export default async function ServiceDetailPage({ params }: Props) {
           faqSchema(faqs),
         ]}
       />
-      <ServiceDetailPageClient
+      <ServiceDetailPageView
         service={{
           title: service.title,
           slug: service.slug,
           summary: service.summary,
-          description: service.description,
           features: service.features,
           benefits: service.benefits,
-          icon: service.icon,
         }}
-        content={
-          content
-            ? { h1: content.h1, html: content.html, toc: content.toc, faqs: content.faqs }
-            : undefined
-        }
+        h1={content?.h1 || service.title}
+        html={content ? content.html : paragraphsHtml(service.title, descParts.intro.length ? descParts.intro : [service.summary || ''])}
+        toc={content ? content.toc : []}
+        faqs={faqs}
         related={related}
-        whatsappNumber={whatsappNum}
-        whatsappMessage={whatsappMsg}
+        options={serviceOptions((allServices as any[]).map((s) => ({ slug: String(s.slug), title: String(s.title) })))}
+        whatsappHref={waLink(whatsappNum, whatsappMsg)}
+        phone={displayPhone(settings.company_phone, whatsappNum)}
       />
     </>
   );

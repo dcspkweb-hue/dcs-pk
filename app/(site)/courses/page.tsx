@@ -1,7 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import CoursesPageClient from '@/components/CoursesPageClient';
-import { getCourses, getSettings } from '@/lib/data';
+import CoursesPage from '@/components/pages/CoursesPage';
+import { campusName } from '@/components/pages/course-data';
+import { displayPhone, waLink } from '@/components/pages/service-data';
+import { getCourses, getSettings, getTeam } from '@/lib/data';
 import { getCanonicalUrl, seoTitle } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,20 +27,26 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 60;
 
-export default async function CoursesPage() {
-  const [courses, settings] = await Promise.all([
-    getCourses(),
-    getSettings(),
-  ]);
+export default async function CoursesRoute() {
+  const [courses, settings, team] = await Promise.all([getCourses(), getSettings(), getTeam()]);
+  const whatsappNumber = settings.whatsapp_number || '923165478855';
+  const whatsappMessage =
+    settings.whatsapp_message ||
+    'Hello Dream Cyber Security Pakistan, I would like to inquire about your academy training courses.';
 
   return (
-    <CoursesPageClient
-      whatsappNumber={settings.whatsapp_number || '923165478855'}
-      whatsappMessage={
-        settings.whatsapp_message ||
-        'Hello Dream Cyber Security Pakistan, I would like to inquire about your academy training courses.'
-      }
-      dbCourses={courses}
+    <CoursesPage
+      courses={(courses as any[]).map((c) => ({
+        slug: String(c.slug || ''),
+        title: String(c.title || ''),
+        overview: c.overview,
+        duration: c.duration,
+        instructor_name: c.instructor_name,
+      }))}
+      team={(team as any[]).map((t) => ({ name: String(t.name || ''), slug: t.slug, photo: t.photo }))}
+      whatsappHref={waLink(whatsappNumber, whatsappMessage)}
+      phone={displayPhone(settings.company_phone, whatsappNumber)}
+      campus={campusName(settings.company_address)}
     />
   );
 }
