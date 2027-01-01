@@ -351,29 +351,10 @@
 .sv:not(#sv-a) .gl { position: static; inset: auto; pointer-events: auto; }
 
 /* The dark hero continues behind the site header, as on the home page (hero-earth.css) */
-.sv:not(#sv-a) > .hero { margin-top: -91px; padding-top: 91px; }
-@media (max-width: 1080px) { .sv:not(#sv-a) > .hero { margin-top: -83px; padding-top: 83px; } }
-@media (max-width: 640px) { .sv:not(#sv-a) > .hero { margin-top: -72px; padding-top: 72px; } }
-body:has(.sv > .hero) header.dcs-header { background: transparent; border-bottom: 0; box-shadow: none; }
-body:has(.sv > .hero) header.dcs-header::before,
-body:has(.sv > .hero) header.dcs-header::after { display: none; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-bar { background: transparent; border-color: transparent; box-shadow: none; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-bar::after { opacity: 0; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav { background: transparent; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-pill { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-logo b { color: #fff; font-family: var(--font-cond-nf), 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-logo small { display: none; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav .dcs-link { color: #fff !important; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-nav .dcs-link:is(:hover, :focus, .current) { color: #ffc773 !important; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-ghost,
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main { color: #fff !important; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-ghost:hover { background: rgba(255, 255, 255, 0.1) !important; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) a.dcs-btn-main:hover { box-shadow: inset 0 0 0 1.5px #ffc773; color: #ffc773 !important; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-burger { background: transparent; border-color: transparent; box-shadow: none; }
-body:has(.sv > .hero) header.dcs-header:not(.scrolled):not(.menu-open) .dcs-burger i { background: #fff; }
+body:has(.sv > .hero) .sv:not(#sv-a) > .hero { margin-top: calc(-1 * var(--dh-h, 84px)); padding-top: var(--dh-h, 84px); }
+body:has(.sv > .hero) #dcsHeader:not(.scrolled):not(.dh-open):not(.menu-open) .dh-bar { background: transparent; border-bottom-color: transparent; }
 /* the hero has its own WhatsApp button, so the floating ones wait for the first scroll */
-body:has(.sv > .hero):has(header.dcs-header:not(.scrolled)) :is(.floating-actions-container, .vertical-contact-tab) { opacity: 0; visibility: hidden; }
+body:has(.sv > .hero):has(#dcsHeader:not(.scrolled)) :is(.floating-actions-container, .vertical-contact-tab) { opacity: 0; visibility: hidden; }
 
 /* Service and course heroes: a larger version of their own drawing */
 .sv:not(#sv-a) .hero .pic.big { height: 420px; width: 100%; border-radius: 24px; }
